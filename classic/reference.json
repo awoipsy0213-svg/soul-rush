@@ -1,6 +1,6 @@
 {
   "edition": "classic-reference-v1",
-  "version": "0.5.8",
+  "version": "0.5.9",
   "combat": {
     "limit": 24,
     "speedCap": 200,
@@ -153,6 +153,15 @@
       "audioListing": {
         "url": "https://www.taptap.io/jp/app/68835",
         "type": "原作紹介（BGM・効果音の記載）"
+      },
+      "storeBattle": {
+        "url": "https://toucharcade.com/games/rune-rider",
+        "type": "公開ストア掲載のAREA29画像・配信説明",
+        "date": "2017-11-17"
+      },
+      "bossScreen": {
+        "url": "https://www.tamindir.com/indir/rune-rider/",
+        "type": "AREA30の紹介画像"
       }
     },
     "numeric": [
