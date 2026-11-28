@@ -1,4 +1,4 @@
-# CLASSIC 0.5.9 原作照合台帳
+# CLASSIC 0.6.0 原作照合台帳
 
 比較対象: Rune Rider (111%, 2017)。主に2017年11月のVer.1.9攻略。
 これは独立再構築版であり、原作データ・コード・画像の完全複製ではない。掲載値を再現したことと、内部仕様の完全一致は区別する。
@@ -175,3 +175,6 @@
 
 ## 0.5.9 公開戦闘画像の再照合
 - storeBattle: https://toucharcade.com/games/rune-rider のAREA29画像は縦の青い雷、地上の橙黄爆発と灰色の煙、赤いダメージ文字。bossScreen: https://www.tamindir.com/indir/rune-rider/ のAREA30画像は黄色い雷と白い閃光。battleScreenshot: https://www.paopaoche.net/android/354092.html のVer.1.6画像でも縦雷と白い被弾閃光を確認。公開画像を参考に独自SVGを制作。個別ルーンの原作演出対応・フレーム、全攻撃範囲の内部値は未確認。現行エンジンの実命中だけを可視化し、描画予算を超える対象は省略。戦闘数値変更なし。
+
+## 0.6.0 敵造形
+- review（https://appget.com/appli/view/70954/）本文はAREA10の大型ボス・AREA20の小型大群を説明。storeBattle（https://toucharcade.com/games/rune-rider）の配信説明は表情のある敵と24秒戦闘を記載。今回、掲載画像本体の取得は失敗したため、原作の正確な敵画像・アニメーションとの一致は未確認。6サイズ、装甲、表情と実HP65%/25%の段階表示は独自SVG/表示仕様。既存特殊ボスと判定の維持、敵情報でボスの役割に合わせた絵を使用。
