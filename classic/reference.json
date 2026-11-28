@@ -1,6 +1,6 @@
 {
   "edition": "classic-reference-v1",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "combat": {
     "limit": 24,
     "speedCap": 200,
@@ -100,7 +100,7 @@
     "sniper": "狙撃手",
     "ufo": "UFO"
   },
-  "sourceNote": "通常24秒・特殊6秒・武器7種・確認済みルーン効果・5ビルドは資料に基づく。未確認の数値・名称・ドロップ率・ステージ配置は既存エンジンを基にした仮値。 0.2.0の速度上限200は安全性のための暫定設定。原作上限は未確認。 X20は300体超、X40は一撃・AREA3040約2500、X60は後方3体、X80は6秒、X100はランダムという2017年攻略に基づく。310体、HP式、抽選方式は暫定。 アリーナの報酬式・入場料・撤退条件は2017年資料で確認。相手生成分布、ショップ価格の一部と報酬抽選率は暫定。 0.2.3の個別ルーンSVG・装着先表示・累積倍率表示は独自の近似/視認性改善。",
+  "sourceNote": "通常24秒・特殊6秒・武器7種・確認済みルーン効果・5ビルドは資料に基づく。未確認の数値・名称・ドロップ率・ステージ配置は既存エンジンを基にした仮値。 0.2.0の速度上限200は安全性のための暫定設定。原作上限は未確認。 X20は300体超、X40は一撃・AREA3040約2500、X60は後方3体、X80は6秒、X100はランダムという2017年攻略に基づく。310体、HP式、抽選方式は暫定。 アリーナの報酬式・入場料・撤退条件は2017年資料で確認。相手生成分布、ショップ価格の一部と報酬抽選率は暫定。 0.2.3の個別ルーンSVG・装着先表示・累積倍率表示は独自の近似/視認性改善。 0.3.0: 記録された値/役割と仮値を分離。33は現行の実装数であり原作の全数は未確認。",
   "arena": {
     "fee": 20,
     "goldPerWin": 60,
@@ -108,5 +108,527 @@
     "monsterEvery": 10,
     "reportedRuneLevelOffset": 4,
     "source": "https://forum.gamer.com.tw/C.php?bsn=33387&snA=12"
-  }
+  },
+  "evidence": {
+    "sources": {
+      "review": {
+        "url": "https://appget.com/appli/view/70954/",
+        "date": "2017-11-23",
+        "type": "当時のレビュー"
+      },
+      "guide": {
+        "url": "https://forum.gamer.com.tw/C.php?bsn=33387&snA=7",
+        "date": "2017-11-27",
+        "type": "Ver.1.9 プレイヤー攻略"
+      },
+      "guitar": {
+        "url": "https://forum.gamer.com.tw/C.php?bsn=33387&snA=10",
+        "date": "2017-11-30",
+        "type": "時間ギター流の実践報告"
+      },
+      "speed": {
+        "url": "https://forum.gamer.com.tw/C.php?bsn=33387&snA=11",
+        "date": "2017-11-30",
+        "type": "速度型の実践報告"
+      },
+      "arena": {
+        "url": "https://forum.gamer.com.tw/C.php?bsn=33387&snA=12",
+        "date": "2017-11-28",
+        "type": "60勝までの報酬記録"
+      }
+    },
+    "numeric": [
+      {
+        "id": "normal-limit",
+        "path": "combat.limit",
+        "value": 24,
+        "source": "guide",
+        "scope": "通常制限秒"
+      },
+      {
+        "id": "sprint-limit",
+        "path": "stage.sprintLimit",
+        "value": 6,
+        "source": "guide",
+        "scope": "X80制限秒"
+      },
+      {
+        "id": "barrier-count",
+        "path": "stage.barrierCount",
+        "value": 4,
+        "source": "guide",
+        "scope": "障壁と後方3体"
+      },
+      {
+        "id": "opening-seconds",
+        "path": "combat.openingSeconds",
+        "value": 3,
+        "source": "guide",
+        "scope": "黄金の剣の開幕効果時間"
+      },
+      {
+        "id": "assassin-count",
+        "path": "souls.assassin.every",
+        "value": 3,
+        "source": "guide",
+        "scope": "匿名の刺客の攻撃回数"
+      },
+      {
+        "id": "assassin-double",
+        "path": "souls.assassin.double",
+        "value": true,
+        "source": "guide",
+        "scope": "匿名の刺客の2回攻撃"
+      },
+      {
+        "id": "haste-base",
+        "path": "passive.haste.base",
+        "value": 30,
+        "source": "review",
+        "scope": "掲載例の常時速度+30%。Lv1への割当は仮"
+      },
+      {
+        "id": "tempo-count",
+        "path": "souls.tempo.every",
+        "value": 10,
+        "source": "review",
+        "scope": "掲載例の発動回数"
+      },
+      {
+        "id": "tempo-base",
+        "path": "buffs.tempo.base",
+        "value": 0.12,
+        "source": "review",
+        "scope": "掲載例の速度+0.12。Lv1への割当は仮"
+      },
+      {
+        "id": "first-gems",
+        "path": "reward.firstGems",
+        "value": 4,
+        "source": "guide",
+        "scope": "新AREA初回報酬"
+      },
+      {
+        "id": "arena-fee",
+        "path": "arena.fee",
+        "value": 20,
+        "source": "guide",
+        "scope": "入場赤宝石"
+      },
+      {
+        "id": "arena-gold",
+        "path": "arena.goldPerWin",
+        "value": 60,
+        "source": "arena",
+        "scope": "実測60勝までの増分"
+      },
+      {
+        "id": "arena-runes",
+        "path": "arena.soulsPerWin",
+        "value": 7,
+        "source": "arena",
+        "scope": "実測60勝までの増分"
+      },
+      {
+        "id": "arena-weapon",
+        "path": "arena.monsterEvery",
+        "value": 10,
+        "source": "arena",
+        "scope": "実測60勝までの武器間隔"
+      }
+    ],
+    "rules": [
+      {
+        "id": "weapon-roles",
+        "source": "guide",
+        "scope": "7種、短剣が最速、ギターが最高ATK、十字架が最多枠。絶対値は仮"
+      },
+      {
+        "id": "lancet-role",
+        "source": "speed",
+        "scope": "注射器は包丁より高速・高ATK、枠が1少ない"
+      },
+      {
+        "id": "five-builds",
+        "source": "review",
+        "scope": "5装備保存"
+      },
+      {
+        "id": "trigger-families",
+        "source": "review",
+        "scope": "常時/攻撃回数/時間。金は特殊表示であり第4の発動方式ではない"
+      },
+      {
+        "id": "goal",
+        "source": "review",
+        "scope": "全敵撃破後にゴール到達"
+      },
+      {
+        "id": "swarm",
+        "source": "guide",
+        "scope": "X20は300体超。310は仮"
+      },
+      {
+        "id": "onehit",
+        "source": "guide",
+        "scope": "X40は一撃未満無効。AREA3040約2500は報告値"
+      },
+      {
+        "id": "barrier",
+        "source": "guide",
+        "scope": "X60は後方3体撃破で解除"
+      },
+      {
+        "id": "random-boss",
+        "source": "guide",
+        "scope": "X100はランダム種類。連続同種を除く抽選は仮"
+      },
+      {
+        "id": "timewarp",
+        "source": "guitar",
+        "scope": "時間型の発動周期短縮。具体倍率は仮"
+      },
+      {
+        "id": "shrink",
+        "source": "guide",
+        "scope": "敵を小さくして範囲内対象を増やす。具体倍率は仮"
+      },
+      {
+        "id": "drops",
+        "source": "review",
+        "scope": "敵撃破でランダムなルーンドロップ、初回ボス宝箱"
+      },
+      {
+        "id": "upgrade",
+        "source": "review",
+        "scope": "重複素材とゴールドによる強化。個数式と費用式は仮"
+      },
+      {
+        "id": "arena",
+        "source": "guide",
+        "scope": "CPU相手、撤退で報酬、敗北で未受取消失"
+      },
+      {
+        "id": "helmet",
+        "source": "guide",
+        "scope": "物資端末連打で隠しヘルメット。回数・外観は仮"
+      },
+      {
+        "id": "speed-build",
+        "source": "speed",
+        "scope": "累積加速・ATK型の戦略報告。優劣の境界レベルは未確認"
+      },
+      {
+        "id": "guitar-build",
+        "source": "guitar",
+        "scope": "時間短縮・ATK・時間型の組合せ報告"
+      }
+    ],
+    "unknown": [
+      "原作全ルーンの正確な数・名称・レア度・個別Lv表",
+      "武器ATK/SPD・範囲・枠数の全数値とLv成長曲線",
+      "全敵の配置・HP・速度・ドロップ率",
+      "強化費用・重複必要数・日次報酬・全ショップ価格",
+      "アリーナHP・相手抽選分布・対戦時刻の正確な仕様",
+      "原作の速度上限・内部処理順・画像・音声・画面のピクセル一致"
+    ],
+    "runeClaims": {
+      "haste": {
+        "status": "numeric-example",
+        "source": "review",
+        "note": "30%の例。Lv1扱い・成長率は暫定。"
+      },
+      "tempo": {
+        "status": "numeric-example",
+        "source": "review",
+        "note": "10回/0.12の例。Lv1扱い・成長率は暫定。"
+      },
+      "opening": {
+        "status": "partial",
+        "source": "guide",
+        "note": "開幕3秒は確認。倍率は暫定。"
+      },
+      "timewarp": {
+        "status": "partial",
+        "source": "guitar",
+        "note": "時間短縮を確認。効果率は暫定。"
+      },
+      "shrink": {
+        "status": "partial",
+        "source": "guide",
+        "note": "敵小型化を確認。縮小率は暫定。"
+      },
+      "assassin": {
+        "status": "partial",
+        "source": "guide",
+        "note": "3攻撃ごと2回広域攻撃を確認。威力・射程・間隔は暫定。"
+      },
+      "spark": {
+        "status": "partial",
+        "source": "speed",
+        "note": "回数型単体雷撃の役割を確認。発動回数・倍率は暫定。"
+      },
+      "starfall": {
+        "status": "partial",
+        "source": "speed",
+        "note": "回数型範囲隕石の役割を確認。発動回数・倍率は暫定。"
+      },
+      "rage": {
+        "status": "partial",
+        "source": "speed",
+        "note": "攻撃回数に応じた%ATK累積を確認。数値は暫定。"
+      },
+      "tempoPct": {
+        "status": "partial",
+        "source": "speed",
+        "note": "攻撃回数に応じた%SPD累積を確認。数値は暫定。"
+      },
+      "might": {
+        "status": "partial",
+        "source": "guitar",
+        "note": "常時%ATKの役割を確認。数値は暫定。"
+      },
+      "clockatk": {
+        "status": "partial",
+        "source": "guitar",
+        "note": "時間%ATK累積の役割を確認。数値は暫定。"
+      },
+      "burst": {
+        "status": "partial",
+        "source": "guitar",
+        "note": "範囲爆弾の戦略的役割を確認。数値は暫定。"
+      },
+      "plane": {
+        "status": "partial",
+        "source": "guitar",
+        "note": "範囲攻撃、対戦で初撃のみという報告。正確な仕様は未確認。"
+      },
+      "pillar": {
+        "status": "partial",
+        "source": "guitar",
+        "note": "範囲攻撃の役割を確認。数値は暫定。"
+      },
+      "dragon": {
+        "status": "partial",
+        "source": "guitar",
+        "note": "範囲攻撃の役割を確認。数値は暫定。"
+      },
+      "sniper": {
+        "status": "partial",
+        "source": "guitar",
+        "note": "短時間単体火力の役割を確認。数値は暫定。"
+      },
+      "ufo": {
+        "status": "partial",
+        "source": "guitar",
+        "note": "短時間単体火力の役割を確認。数値は暫定。"
+      },
+      "feast": {
+        "status": "provisional",
+        "source": null,
+        "note": "個別仕様の資料未確認。現行版の暫定再構築。"
+      },
+      "pierce": {
+        "status": "provisional",
+        "source": null,
+        "note": "個別仕様の資料未確認。現行版の暫定再構築。"
+      },
+      "pulse": {
+        "status": "provisional",
+        "source": null,
+        "note": "個別仕様の資料未確認。現行版の暫定再構築。"
+      },
+      "focus": {
+        "status": "provisional",
+        "source": null,
+        "note": "個別仕様の資料未確認。現行版の暫定再構築。"
+      },
+      "frost": {
+        "status": "provisional",
+        "source": null,
+        "note": "個別仕様の資料未確認。現行版の暫定再構築。"
+      },
+      "fortune": {
+        "status": "provisional",
+        "source": null,
+        "note": "個別仕様の資料未確認。現行版の暫定再構築。"
+      },
+      "echo": {
+        "status": "provisional",
+        "source": null,
+        "note": "個別仕様の資料未確認。現行版の暫定再構築。"
+      },
+      "meteor": {
+        "status": "provisional",
+        "source": null,
+        "note": "個別仕様の資料未確認。現行版の暫定再構築。"
+      },
+      "giant": {
+        "status": "provisional",
+        "source": null,
+        "note": "個別仕様の資料未確認。現行版の暫定再構築。"
+      },
+      "fixedbolt": {
+        "status": "provisional",
+        "source": null,
+        "note": "個別仕様の資料未確認。現行版の暫定再構築。"
+      },
+      "flatAtk": {
+        "status": "provisional",
+        "source": null,
+        "note": "個別仕様の資料未確認。現行版の暫定再構築。"
+      },
+      "flatSpeed": {
+        "status": "provisional",
+        "source": null,
+        "note": "個別仕様の資料未確認。現行版の暫定再構築。"
+      },
+      "rageFlat": {
+        "status": "provisional",
+        "source": null,
+        "note": "個別仕様の資料未確認。現行版の暫定再構築。"
+      },
+      "clockSpeed": {
+        "status": "provisional",
+        "source": null,
+        "note": "個別仕様の資料未確認。現行版の暫定再構築。"
+      },
+      "clockFlat": {
+        "status": "provisional",
+        "source": null,
+        "note": "個別仕様の資料未確認。現行版の暫定再構築。"
+      }
+    },
+    "weaponClaims": {
+      "moss": {
+        "status": "partial",
+        "source": "review",
+        "note": "初期バランス型。5枠は注射器との比較に基づく現行値。"
+      },
+      "fang": {
+        "status": "partial",
+        "source": "speed",
+        "note": "最速・3枠の構成報告。絶対速度は暫定。"
+      },
+      "golem": {
+        "status": "partial",
+        "source": "guitar",
+        "note": "高ATK・時間型。具体能力値は暫定。"
+      },
+      "wyrm": {
+        "status": "partial",
+        "source": "speed",
+        "note": "速度型に使える報告。射程・能力値は暫定。"
+      },
+      "lancet": {
+        "status": "partial",
+        "source": "speed",
+        "note": "包丁より高ATK/SPD、枠1つ少ない。絶対値は暫定。"
+      },
+      "saw": {
+        "status": "partial",
+        "source": "speed",
+        "note": "高Lvで速度型にも使う報告。能力値は暫定。"
+      },
+      "cross": {
+        "status": "partial",
+        "source": "guide",
+        "note": "最多枠。絶対値は暫定。"
+      }
+    }
+  },
+  "sourceBuilds": [
+    {
+      "id": "guitar-area",
+      "name": "時間ギター・範囲",
+      "weapon": "golem",
+      "equip": [
+        "timewarp",
+        "might",
+        "clockatk",
+        "plane"
+      ],
+      "source": "guitar",
+      "purpose": "通常・大群。飛行機を攻撃枠の例に採用。"
+    },
+    {
+      "id": "guitar-single",
+      "name": "時間ギター・単体",
+      "weapon": "golem",
+      "equip": [
+        "timewarp",
+        "might",
+        "clockatk",
+        "dragon"
+      ],
+      "source": "guitar",
+      "purpose": "高威力・障壁向け。ドラゴンを攻撃枠に採用。"
+    },
+    {
+      "id": "guitar-sprint",
+      "name": "時間ギター・短時間",
+      "weapon": "golem",
+      "equip": [
+        "timewarp",
+        "might",
+        "clockatk",
+        "ufo"
+      ],
+      "source": "guitar",
+      "purpose": "X80向け。飛碟を攻撃枠に採用。"
+    },
+    {
+      "id": "speed-cleaver",
+      "name": "速度型・包丁",
+      "weapon": "moss",
+      "equip": [
+        "rage",
+        "tempoPct",
+        "opening",
+        "haste",
+        "spark"
+      ],
+      "source": "speed",
+      "purpose": "累積ATK/SPD、開幕加速、単体雷撃。"
+    },
+    {
+      "id": "speed-dagger",
+      "name": "速度型・黒い短剣",
+      "weapon": "fang",
+      "equip": [
+        "rage",
+        "tempoPct",
+        "opening"
+      ],
+      "source": "speed",
+      "purpose": "3枠を累積ATK/SPDと開幕加速に集中。"
+    },
+    {
+      "id": "speed-lancet",
+      "name": "速度型・注射器",
+      "weapon": "lancet",
+      "equip": [
+        "rage",
+        "tempoPct",
+        "opening",
+        "spark"
+      ],
+      "source": "speed",
+      "purpose": "4枠。単体雷撃型。"
+    },
+    {
+      "id": "speed-polearm",
+      "name": "速度型・青龍偃月刀",
+      "weapon": "wyrm",
+      "equip": [
+        "rage",
+        "tempoPct",
+        "opening",
+        "starfall",
+        "shrink"
+      ],
+      "source": "guide",
+      "purpose": "広範囲・隕石・小型化。5枠を使う独自の組合せ例。"
+    }
+  ]
 }

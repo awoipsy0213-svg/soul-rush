@@ -11,7 +11,7 @@ function environment(seed={},writeFail=false,search=''){
  function ensure(id=''){if(id&&nodes.has(id))return nodes.get(id);const cls=new Set(),el={id,hidden:false,disabled:false,open:false,style:{setProperty(k,v){this[k]=String(v)}},dataset:{},children:[],scrollLeft:0,scrollTop:0,value:'',textContent:'',files:[],classList:{add(k){cls.add(k)},remove(k){cls.delete(k)},contains(k){return cls.has(k)},toggle(k,v){if(v)cls.add(k);else cls.delete(k)}},getBoundingClientRect(){return {left:0,top:0,width:320,height:220}},setAttribute(){},removeAttribute(){},addEventListener(k,fn){events.set(id+':'+k,fn)},querySelectorAll(s){return s==='.character-card'?Array.from({length:7},()=>({scrollIntoView(){}})):[]},appendChild(x){this.children.push(x)},remove(){},showModal(){this.open=true},close(){this.open=false},select(){},click(){}};let str='';Object.defineProperty(el,'innerHTML',{get(){return str},set(v){str=String(v);for(const m of str.matchAll(/\bid="([^"]+)"/g))ensure(m[1]);if(!str)el.children=[]}});if(id)nodes.set(id,el);return el}
  for(const m of html.slice(0,html.indexOf('<script id="engine">')).matchAll(/\bid="([^"]+)"/g))ensure(m[1]);
  const context={console,document:{hidden:false,getElementById:id=>nodes.get(id)||null,createElement:()=>ensure(),addEventListener(k,fn){events.set(k,fn)}},localStorage:{getItem:k=>storage.get(k)??null,setItem(k,v){if(writeFail)throw Error('denied');storage.set(k,v)}},location:{protocol:'http:',hostname:'example.test',search},navigator:{},performance:{now:()=>now},requestAnimationFrame(fn){const n=++seq;frames.set(n,fn);return n},cancelAnimationFrame(n){frames.delete(n)},setTimeout:()=>++seq,clearTimeout(){},confirm:()=>true};
- const api=vm.runInNewContext(engine+'\n'+ui+'\n({classicSlotContext,classicCombatNumber,classicGrowthLabel,soulIcon,classicRewardGroups,classicArenaModel,classicStageModel,classicBossRole,classicBossDefense,classicImpactGlyph,classicImpactPlan,classicRuneTrial,classicRuneTrialState,classicGaugeState,classicRangeModel,classicRangeDiagram,classicFitGeometry,classicSocketPositions,dispatch,showScene,startBattle,pauseBattle,resumeBattle,abortBattle,settleBattle,updateBattle,renderResult,openSoul,selectPreset,seed:x=>{state=x},state:()=>state,battle:()=>battle,result:()=>resultData,scene:()=>scene,paused:()=>paused,running:()=>running,protect:()=>protectSave,snapshot:()=>JSON.stringify(state)})',context);
+ const api=vm.runInNewContext(engine+'\n'+ui+'\n({classicSourceTrialState,classicSourceComparison,classicSourceNote,classicSlotContext,classicCombatNumber,classicGrowthLabel,soulIcon,classicRewardGroups,classicArenaModel,classicStageModel,classicBossRole,classicBossDefense,classicImpactGlyph,classicImpactPlan,classicRuneTrial,classicRuneTrialState,classicGaugeState,classicRangeModel,classicRangeDiagram,classicFitGeometry,classicSocketPositions,dispatch,showScene,startBattle,pauseBattle,resumeBattle,abortBattle,settleBattle,updateBattle,renderResult,openSoul,selectPreset,seed:x=>{state=x},state:()=>state,battle:()=>battle,result:()=>resultData,scene:()=>scene,paused:()=>paused,running:()=>running,protect:()=>protectSave,snapshot:()=>JSON.stringify(state)})',context);
  return {api,nodes,storage,events,context,el:id=>nodes.get(id),advance(ms){now+=ms;const jobs=[...frames.values()];frames.clear();jobs.forEach(fn=>fn(now))},clock(ms){now+=ms},get now(){return now}};
 }
 
@@ -164,4 +164,28 @@ test('failed build switch leaves the current saved build intact',()=>{
 test('combat growth label preserves fractional base values and reports actual multiplier',()=>{
  const a=environment().api;assert.equal(a.classicCombatNumber(2.35,2),'2.35');assert.equal(a.classicGrowthLabel('SPD',2,1),'SPD ×2.0');assert.equal(a.classicGrowthLabel('ATK',1,1),'ATK');
  const e=environment({},false,'?demo=29'),b=e.api;b.dispatch('enter');e.advance(4000);const x=b.battle();assert.ok(e.el('classicSPDLabel').textContent.startsWith('SPD'));assert.ok(Number(e.el('classicSPD').textContent)>0)
+});
+
+test('source-backed build comparison matches direct engine without changing state',()=>{
+ const a=environment().api;
+ for(const n of [1,20,40,60,80,100,3040,10000])for(const mode of ['owned','sample']){
+ const s=makeFresh();s.unlocked=n;s.selectedStage=n;s.souls.haste=12;s.souls.tempoPct=10;const before=JSON.stringify(s);
+ for(const v of n%100===0?['standard','swarm','onehit','barrier','sprint']:['standard']){
+ const q=a.classicSourceComparison(s,mode,v);assert.equal(q.rows.length,8);for(const x of q.rows){
+ const c=x.id==='current'?s:a.classicSourceTrialState(s,x,mode).c;
+ const expected=run(`(()=>{const b=createBattle(${JSON.stringify(c)},${n},'main',{seed:123,variant:'${v}'});advanceBattle(b,b.limit);return {clear:b.clear,kills:b.kills,count:b.stage.count,elapsed:b.elapsed,peakAtk:b.peakAtk,peakSpeed:b.peakSpeed,maxHit:b.maxHit,damage:b.damageDealt,hits:b.hits,events:b.processedEvents,safetyStop:!!b.safetyStop}})()`);
+ assert.equal(JSON.stringify(x.result),JSON.stringify(expected));assert.equal(x.result.safetyStop,false);
+ }assert.equal(JSON.stringify(s),before)
+ }
+ }
+});
+test('reference compare opens from stage info and is read-only even when selecting hypothetical levels',()=>{
+ const e=environment(),a=e.api;a.dispatch('enter');const before=a.snapshot(),saved=JSON.stringify([...e.storage]);a.dispatch('stage-info');a.dispatch('source-compare');assert.ok(e.el('infoContent').innerHTML.includes('原作')||e.el('infoTitle').textContent.includes('原作'));assert.equal((e.el('infoContent').innerHTML.match(/data-source-build=/g)||[]).length,8);a.dispatch('source-mode',{id:'sample'});assert.ok(e.el('infoContent').innerHTML.includes('Lv.50'));assert.equal(a.snapshot(),before);assert.equal(JSON.stringify([...e.storage]),saved);a.dispatch('stage-info');assert.ok(e.el('infoContent').innerHTML.includes('敵HP'))
+});
+test('source labels cover all 7 weapons and 33 runes without implying numeric fidelity',()=>{
+ const a=environment().api;for(const d of run('MONSTERS'))assert.ok(a.classicSourceNote('weapons',d.id).includes('暫定')||a.classicSourceNote('weapons',d.id).includes('現行値'));for(const d of run('SOULS'))assert.ok(a.classicSourceNote('runes',d.id).includes('暫定')||a.classicSourceNote('runes',d.id).includes('未確認'));
+ assert.ok(a.classicSourceNote('runes','tempo').includes('0.12'));assert.ok(a.classicSourceNote('runes','flatAtk').includes('個別資料未確認'))
+});
+test('documented gold rune mechanics match the engine and preserve the battle goal',()=>{
+ assert.equal(run(`(()=>{const s=fresh();s.unlocked=3040;s.souls.opening=1;s.souls.timewarp=1;s.souls.shrink=1;s.souls.assassin=1;s.monsters.moss.equip=['opening','timewarp','shrink','assassin','might'];const b=createBattle(s,20,'main',{seed:123}),bare=fresh();bare.unlocked=3040;const c=createBattle(bare,20,'main',{seed:123});return currentSpeed(b,0)>currentSpeed(b,3)&&soulPeriod(b,'burst')<soulPeriod(c,'burst')&&b.enemyWidths[0]<c.enemyWidths[0]&&TRIGGERS.assassin.every===3&&TRIGGERS.assassin.double&&stageData(3040).hp[0]===2500})()`),true)
 });
