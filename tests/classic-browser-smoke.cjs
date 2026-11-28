@@ -47,7 +47,7 @@ async function until(fn,ms=10000){const end=Date.now()+ms;while(Date.now()<end){
   assert.equal(await evaluate('document.querySelectorAll(".character-card").length'),7);
   assert.equal(await evaluate('getComputedStyle(document.getElementById("characters")).gridTemplateColumns.split(" ").length'),2);
   assert.ok(await evaluate('document.getElementById("classicWeaponDetail").hidden'));await screenshot('classic-weapons');
-  await click('[data-action="classic-weapon-inspect"][data-id="moss"]');assert.ok(await evaluate('!document.getElementById("classicWeaponDetail").hidden&&document.querySelector("#classicWeaponDetail .classic-compare")'));await screenshot('classic-weapon-detail');await click('[data-action="classic-weapon-close"]');
+  await click('[data-action="classic-weapon-inspect"][data-id="moss"]');assert.ok(await evaluate('!document.getElementById("classicWeaponDetail").hidden&&document.querySelector("#classicWeaponDetail .classic-compare")'));await screenshot('classic-weapon-detail');assert.ok(await evaluate('document.querySelector("#classicWeaponDetail .classic-growth-plan")'));await click('#classicWeaponDetail .classic-growth-plan summary');assert.ok(await evaluate('document.querySelector("#classicWeaponDetail .classic-growth-plan").open'));await screenshot('classic-weapon-growth');await click('[data-action="classic-weapon-close"]');
   await click('#classicWeaponHeader [data-index="0"][data-action="slot"]');await scene('souls');
   assert.equal(await evaluate('document.querySelectorAll(".soul-tile").length'),33);
   assert.equal(await evaluate('getComputedStyle(document.getElementById("soulGrid")).gridTemplateColumns.split(" ").length'),4);
