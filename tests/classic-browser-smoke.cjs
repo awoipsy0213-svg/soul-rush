@@ -92,6 +92,7 @@ async function until(fn,ms=10000){const end=Date.now()+ms;while(Date.now()<end){
   // Real Chrome demo interaction; preserve all persistent keys byte-for-byte.
   await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
   const store=await evaluate('JSON.stringify(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))');
+  await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
   for(const n of [29,30,20,60,40,80]){
     await send('Page.navigate',{url:url+'?demo='+n});await until(()=>evaluate('location.search==='+JSON.stringify('?demo='+n)+'&&document.getElementById("app")?.dataset.scene==="title"&&typeof CLASSIC_DEMO!=="undefined"&&CLASSIC_DEMO'));await screen(390,844);
     assert.equal(await evaluate('document.getElementById("classicDemoPanel").hidden'),false);
@@ -101,6 +102,8 @@ async function until(fn,ms=10000){const end=Date.now()+ms;while(Date.now()<end){
     assert.ok(await evaluate('document.querySelector(".rider-weapon")&&document.querySelector(".city-near")&&document.querySelector("#goalMarker svg")'));
     await evaluate('advanceBattle(battle,Math.min(battle.limit,5));updateBattle();attackEffect(battle)');
     await noOverflow('battleScene');assert.ok(await evaluate('(()=>{const a=document.getElementById("classicBattleWeapon").getBoundingClientRect();return [...document.querySelectorAll("#classicBattleWeapon .classic-static-socket")].every(e=>{const r=e.getBoundingClientRect();return r.left>=a.left-2&&r.right<=a.right+2&&r.top>=a.top-2&&r.bottom<=a.bottom+2})})()'),'weapon sockets inside viewport');await screenshot('classic-demo-'+n+'-battle');
+    if(n===29){assert.ok(await evaluate('(()=>{const a=document.getElementById("arena"),layer=document.getElementById("effects"),nodes=["damage-text","classic-hit-spark","spell-fx"].map(k=>{const x=document.createElement("div");x.className=k;layer.appendChild(x);return x}),visible=nodes.every(x=>getComputedStyle(x).display!=="none");a.dataset.fx="low";const hidden=nodes.every(x=>getComputedStyle(x).display==="none");a.dataset.fx="normal";nodes.forEach(x=>x.remove());return visible&&hidden})()'));assert.ok(await evaluate('document.getElementById("arena").style.getPropertyValue("--city-near-x").endsWith("px")'));await screenshot('classic-combat-feedback')}
+
     assert.ok(await evaluate('new Set(MONSTERS.map(d=>classicImpactGlyph(motionProfile(d.id).kind,false))).size===7'));
     assert.ok(await evaluate('(()=>{const v={source:"assassin",special:true,buff:false,t:1.16,serial:1,hits:[{i:0,actual:4,blocked:0}]};return classicImpactPlan([v],()=>false,[]).draw.length===0&&classicImpactPlan([v],()=>true,[{t:1,special:true,text:"匿名の刺客 発動"}]).activation===null})()'));
 
