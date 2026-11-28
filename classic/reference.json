@@ -1,6 +1,6 @@
 {
   "edition": "classic-reference-v1",
-  "version": "0.5.5",
+  "version": "0.5.6",
   "combat": {
     "limit": 24,
     "speedCap": 200,
@@ -604,7 +604,8 @@
         "plane"
       ],
       "source": "guitar",
-      "purpose": "通常・大群。飛行機を攻撃枠の例に採用。"
+      "purpose": "通常・大群。飛行機を攻撃枠の例に採用。",
+      "family": "time"
     },
     {
       "id": "guitar-single",
@@ -617,7 +618,8 @@
         "dragon"
       ],
       "source": "guitar",
-      "purpose": "高威力・障壁向け。ドラゴンを攻撃枠に採用。"
+      "purpose": "高威力・障壁向け。ドラゴンを攻撃枠に採用。",
+      "family": "time"
     },
     {
       "id": "guitar-sprint",
@@ -630,7 +632,8 @@
         "ufo"
       ],
       "source": "guitar",
-      "purpose": "X80向け。飛碟を攻撃枠に採用。"
+      "purpose": "X80の短時間戦・ARENAの安定単体攻撃向け。UFOを採用。",
+      "family": "time"
     },
     {
       "id": "speed-cleaver",
@@ -644,7 +647,8 @@
         "spark"
       ],
       "source": "speed",
-      "purpose": "累積ATK/SPD、開幕加速、単体雷撃。"
+      "purpose": "累積ATK/SPD、開幕加速、単体雷撃。",
+      "family": "speed"
     },
     {
       "id": "speed-dagger",
@@ -656,7 +660,8 @@
         "opening"
       ],
       "source": "speed",
-      "purpose": "3枠を累積ATK/SPDと開幕加速に集中。"
+      "purpose": "3枠を累積ATK/SPDと開幕加速に集中。",
+      "family": "speed"
     },
     {
       "id": "speed-lancet",
@@ -669,7 +674,8 @@
         "spark"
       ],
       "source": "speed",
-      "purpose": "4枠。単体雷撃型。"
+      "purpose": "4枠。単体雷撃型。",
+      "family": "speed"
     },
     {
       "id": "speed-polearm",
@@ -683,7 +689,105 @@
         "shrink"
       ],
       "source": "guide",
-      "purpose": "広範囲・隕石・小型化。5枠を使う独自の組合せ例。"
+      "purpose": "広範囲・隕石・小型化。5枠を使う独自の組合せ例。",
+      "family": "speed"
+    },
+    {
+      "id": "guitar-bomb",
+      "name": "時間ギター・爆弾",
+      "weapon": "golem",
+      "equip": [
+        "timewarp",
+        "might",
+        "clockatk",
+        "burst"
+      ],
+      "source": "guitar",
+      "purpose": "通常・大群の範囲攻撃。爆弾を攻撃枠に採用。",
+      "family": "time"
+    },
+    {
+      "id": "guitar-pillar",
+      "name": "時間ギター・火柱",
+      "weapon": "golem",
+      "equip": [
+        "timewarp",
+        "might",
+        "clockatk",
+        "pillar"
+      ],
+      "source": "guitar",
+      "purpose": "通常・大群の範囲攻撃。火柱を攻撃枠に採用。",
+      "family": "time"
+    },
+    {
+      "id": "guitar-sniper",
+      "name": "時間ギター・狙撃",
+      "weapon": "golem",
+      "equip": [
+        "timewarp",
+        "might",
+        "clockatk",
+        "sniper"
+      ],
+      "source": "guitar",
+      "purpose": "X80の短時間戦・ARENAの単体攻撃。狙撃手を採用。",
+      "family": "time"
+    },
+    {
+      "id": "guitar-shrink",
+      "name": "時間ギター・小型化",
+      "weapon": "golem",
+      "equip": [
+        "timewarp",
+        "might",
+        "clockatk",
+        "shrink"
+      ],
+      "source": "guide",
+      "purpose": "敵の幅を縮めて通常攻撃で複数体を狙う参考構成。",
+      "family": "time"
+    },
+    {
+      "id": "early-assassin",
+      "name": "序盤・包丁と刺客",
+      "weapon": "moss",
+      "equip": [
+        "might",
+        "haste",
+        "assassin"
+      ],
+      "source": "guide",
+      "purpose": "速い武器と匿名の刺客を組み合わせる序盤の例。残り2枠は自由。",
+      "family": "early"
+    },
+    {
+      "id": "speed-lancet-meteor",
+      "name": "速度型・注射器と隕石",
+      "weapon": "lancet",
+      "equip": [
+        "rage",
+        "tempoPct",
+        "opening",
+        "starfall"
+      ],
+      "source": "guide",
+      "purpose": "中後期の累積速度・ATKと隕石を組み合わせる例。",
+      "family": "speed"
+    },
+    {
+      "id": "speed-saw",
+      "name": "速度型・ノコギリ",
+      "weapon": "saw",
+      "equip": [
+        "rage",
+        "tempoPct",
+        "opening",
+        "spark"
+      ],
+      "source": "speed",
+      "purpose": "高Lvのノコギリで累積速度・ATKを活かす参考例。",
+      "family": "speed"
     }
   ]
 }

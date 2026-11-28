@@ -171,7 +171,7 @@ test('source-backed build comparison matches direct engine without changing stat
  for(const n of [1,20,40,60,80,100,3040,10000])for(const mode of ['owned','sample']){
  const s=makeFresh();s.unlocked=n;s.selectedStage=n;s.souls.haste=12;s.souls.tempoPct=10;const before=JSON.stringify(s);
  for(const v of n%100===0?['standard','swarm','onehit','barrier','sprint']:['standard']){
- const q=a.classicSourceComparison(s,mode,v);assert.equal(q.rows.length,8);for(const x of q.rows){
+ const q=a.classicSourceComparison(s,mode,v);assert.equal(q.rows.length,15);for(const x of q.rows){
  const c=x.id==='current'?s:a.classicSourceTrialState(s,x,mode).c;
  const expected=run(`(()=>{const b=createBattle(${JSON.stringify(c)},${n},'main',{seed:123,variant:'${v}'});advanceBattle(b,b.limit);return {clear:b.clear,kills:b.kills,count:b.stage.count,elapsed:b.elapsed,peakAtk:b.peakAtk,peakSpeed:b.peakSpeed,maxHit:b.maxHit,damage:b.damageDealt,hits:b.hits,events:b.processedEvents,safetyStop:!!b.safetyStop}})()`);
  assert.equal(JSON.stringify(x.result),JSON.stringify(expected));assert.equal(x.result.safetyStop,false);
@@ -180,7 +180,7 @@ test('source-backed build comparison matches direct engine without changing stat
  }
 });
 test('reference compare opens from stage info and is read-only even when selecting hypothetical levels',()=>{
- const e=environment(),a=e.api;a.dispatch('enter');const before=a.snapshot(),saved=JSON.stringify([...e.storage]);a.dispatch('stage-info');a.dispatch('source-compare');assert.ok(e.el('infoContent').innerHTML.includes('原作')||e.el('infoTitle').textContent.includes('原作'));assert.equal((e.el('infoContent').innerHTML.match(/data-source-build=/g)||[]).length,8);a.dispatch('source-mode',{id:'sample'});assert.ok(e.el('infoContent').innerHTML.includes('Lv.50'));assert.equal(a.snapshot(),before);assert.equal(JSON.stringify([...e.storage]),saved);a.dispatch('stage-info');assert.ok(e.el('infoContent').innerHTML.includes('敵HP'))
+ const e=environment(),a=e.api;a.dispatch('enter');const before=a.snapshot(),saved=JSON.stringify([...e.storage]);a.dispatch('stage-info');a.dispatch('source-compare');assert.ok(e.el('infoContent').innerHTML.includes('原作')||e.el('infoTitle').textContent.includes('原作'));assert.equal((e.el('infoContent').innerHTML.match(/data-source-build=/g)||[]).length,15);a.dispatch('source-mode',{id:'sample'});assert.ok(e.el('infoContent').innerHTML.includes('Lv.50'));assert.equal(a.snapshot(),before);assert.equal(JSON.stringify([...e.storage]),saved);a.dispatch('stage-info');assert.ok(e.el('infoContent').innerHTML.includes('敵HP'))
 });
 test('source labels cover all 7 weapons and 33 runes without implying numeric fidelity',()=>{
  const a=environment().api;for(const d of run('MONSTERS'))assert.ok(a.classicSourceNote('weapons',d.id).includes('暫定')||a.classicSourceNote('weapons',d.id).includes('現行値'));for(const d of run('SOULS'))assert.ok(a.classicSourceNote('runes',d.id).includes('暫定')||a.classicSourceNote('runes',d.id).includes('未確認'));
@@ -628,4 +628,13 @@ test('stale rune commands cannot change a build outside a visible detail sheet',
  const s=makeFresh();s.souls.haste=1;s.money=5000;s.copies.haste=5;const e=environment({'soul_rush_classic_v9':s}),a=e.api;a.dispatch('enter');const before=a.snapshot(),store=JSON.stringify([...e.storage]);
  a.dispatch('slot',{index:'1'});a.dispatch('equip-soul');a.dispatch('remove-soul');a.dispatch('choose-soul',{id:'haste'});a.dispatch('classic-rune-close');assert.equal(a.classicRuneActionAllowed(),false);a.dispatch('equip-soul');a.dispatch('upgrade-soul');a.dispatch('remove-soul');a.dispatch('home');a.dispatch('soul-slot',{index:'0'});a.dispatch('equip-soul');a.dispatch('remove-soul');a.dispatch('rune-filter',{id:'upgrade'});assert.equal(a.snapshot(),before);assert.equal(JSON.stringify([...e.storage]),store);assert.equal(a.scene(),'terminal');
  a.dispatch('slot',{index:'1'});a.dispatch('choose-soul',{id:'haste'});assert.equal(a.classicRuneActionAllowed(),true);a.dispatch('equip-soul');assert.ok(a.state().monsters.moss.equip.includes('haste'));assert.equal(e.el('soulDetail').hidden,true)
+});
+
+
+test('source builds filter by family and actual ownership without changing progress',()=>{
+ const s=makeFresh(),e=environment({'soul_rush_classic_v9':s}),a=e.api;const before=a.snapshot(),store=JSON.stringify([...e.storage]);a.dispatch('enter');a.dispatch('stage-info');a.dispatch('source-compare');
+ const expected={all:15,early:2,time:8,speed:7,owned:1};
+ for(const [id,count] of Object.entries(expected)){const q=a.classicSourceComparison(s,'owned','standard',id);assert.equal(q.rows.length,count,id);assert.equal(q.rows[0].id,'current');a.dispatch('source-filter',{id});assert.equal((e.el('infoContent').innerHTML.match(/data-source-build=/g)||[]).length,count,id)}
+ a.dispatch('source-filter',{id:'early'});assert.ok(e.el('infoContent').innerHTML.includes('匿名の刺客'));assert.ok(e.el('infoContent').innerHTML.includes('未所持（試算のみ）'));a.dispatch('source-mode',{id:'sample'});assert.equal((e.el('infoContent').innerHTML.match(/data-source-build=/g)||[]).length,2);assert.ok(e.el('infoContent').innerHTML.includes('Lv.50'));a.dispatch('source-compare');assert.equal((e.el('infoContent').innerHTML.match(/data-source-build=/g)||[]).length,15);
+ assert.equal(a.snapshot(),before);assert.equal(JSON.stringify([...e.storage]),store);const own=makeFresh();for(const id of ['might','haste','assassin'])own.souls[id]=1;const q=a.classicSourceComparison(own,'owned','standard','owned');assert.ok(q.rows.some(r=>r.id==='early-assassin'));assert.ok(q.rows.every(r=>r.owned&&!r.missing.length));
 });
