@@ -92,6 +92,7 @@ async function until(fn,ms=10000){const end=Date.now()+ms;while(Date.now()<end){
   // Real Chrome demo interaction; preserve all persistent keys byte-for-byte.
   await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
   const store=await evaluate('JSON.stringify(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))');
+  await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
   for(const n of [29,30,20,60,40,80]){
     await send('Page.navigate',{url:url+'?demo='+n});await until(()=>evaluate('location.search==='+JSON.stringify('?demo='+n)+'&&document.getElementById("app")?.dataset.scene==="title"&&typeof CLASSIC_DEMO!=="undefined"&&CLASSIC_DEMO'));await screen(390,844);
     assert.equal(await evaluate('document.getElementById("classicDemoPanel").hidden'),false);
