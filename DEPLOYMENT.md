@@ -17,3 +17,6 @@
 - CI: node scripts/sync-balance.cjs --check / node scripts/check-classic.cjs / node --test tests/*.test.cjs / 両版の Chromium UI試験 / 本番ルートとオフライン往復を試験。
 - 切り戻しは統合コミットを revert（非破壊）し、キャッシュバージョンを新規に進める。セーブキーの削除・初期化は不要。旧版直接URLは既存端末の避難先。
 - GitHub Pagesのmain自動公開は既存通り。CIとPagesの完了はActionsを確認。原作実機・iPhone実機は別途検証。
+
+## 本番改修 v0.6.3
+- 本番入口・旧版URL・両セーブキーを維持。結果画面のみ変更。root/classicキャッシュを更新。新規フィルタ・集約の回帰とChromium結果画面を確認対象に追加。
