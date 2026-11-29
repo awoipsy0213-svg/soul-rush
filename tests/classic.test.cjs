@@ -1025,3 +1025,25 @@ test('boss moment art and progress are deterministic and freeze in pause',()=>{
  assert.equal(c.dataset.milestone,'intro');assert.equal(c.dataset.momentActive,'1');assert.ok(c.style['--moment-icon'].includes('data:image/svg+xml'));e.advance(3000);u.updateBattle();assert.equal(JSON.stringify(c.style),style);assert.equal(JSON.stringify(b),before);assert.equal(JSON.stringify([...e.storage]),store);
  u.dispatch('fx-mode');u.updateBattle();assert.equal(c.dataset.momentActive,'0');assert.equal(c.style['--moment-progress'],'0.0%');u.abortBattle();u.dispatch('retry');assert.equal(e.el('combatCallout').dataset.momentActive,'0');assert.equal(e.el('combatCallout').dataset.milestone,'intro');
 });
+
+test('field and local rune artwork distinguishes eleven phases and only real applied or blocked targets',()=>{
+ const a=environment().api,ids=['spark','fixedbolt','burst','pillar','meteor','starfall','plane','focus','pulse','frost','echo'],arts=new Set(),rect={width:320,height:220};
+ const project=i=>i===11?null:{x:25+i*20,y:120,width:30,height:40};
+ for(const source of ids)for(const step of [1,2,3]){
+  const v={source,special:true,buff:false,phase:source==='plane'?'followup':'activate',serial:step,step,steps:3,hits:[{i:0,actual:0,blocked:0},{i:1,actual:0,blocked:2},{i:2,actual:0,blocked:1},{i:2,actual:3,blocked:0},{i:3,actual:1,blocked:0,killed:true},{i:-1,actual:1},{i:1.5,actual:1},{i:11,actual:1},...Array.from({length:7},(_,i)=>({i:i+4,actual:1,blocked:0}))]},before=JSON.stringify(v),q=a.classicFieldFxPlan(v,project,rect);
+  assert.ok(q);assert.equal(q.targets.length,8);assert.equal(q.targets[0].i,3);assert.equal(q.targets[1].i,1);assert.equal(q.targets[1].blocked,true);assert.equal(q.targets.find(x=>x.i===2).blocked,false);assert.equal(new Set(q.targets.map(x=>x.i)).size,8);assert.ok(q.targets.every(x=>x.i>0&&x.i!==11&&Number.isInteger(x.i)));const art=a.classicFieldFxArt(q,v);
+  assert.ok(art.includes('data-field-source="'+source+'"'));assert.ok(art.includes('data-mark="'+source+'"'));assert.ok(art.includes('data-field-target="1" data-blocked="1"'));assert.ok(art.includes('data-mark="block"'));assert.ok(art.includes('data-mark="finish"'));assert.ok(art.includes(step+'/3'));assert.ok(!/NaN|Infinity|undefined|<image|<script/.test(art));assert.equal(JSON.stringify(v),before);
+  const block=a.classicFieldFxPlan({...v,hits:[{i:1,actual:0,blocked:1}]},project,rect);const blockArt=a.classicFieldFxArt(block,v);assert.ok(blockArt.includes('data-mark="block"'));assert.ok(!blockArt.includes('data-mark="'+source+'"'));assert.ok(!blockArt.includes('data-bolt='));
+  if(step===1)arts.add(art);
+ }assert.equal(arts.size,11);
+});
+test('every damaging rune uses a coordinate based field or summon plan, with followups and no miss',()=>{
+ const a=environment().api,ids=run('Object.keys(TRIGGERS).filter(id=>!TRIGGERS[id].buff)'),project=i=>({x:60+i*20,y:100,width:24,height:36}),rect={width:320,height:220};assert.equal(ids.length,15);
+ for(const id of ids)for(const phase of ['activate','followup']){
+  const v={source:id,special:true,buff:false,phase,serial:1,hits:[{i:0,actual:4,blocked:0},{i:1,actual:0,blocked:1}]};
+  const f=a.classicFieldFxPlan(v,project,rect),s=a.classicSummonPlan(v,project,rect);assert.equal(Number(!!f)+Number(!!s),1,id+' '+phase);
+  const q=f||s;assert.equal(q.targets.length,2);assert.ok(q.targets.find(x=>x.i===1).blocked);assert.ok(q.targets.every(x=>v.hits.some(h=>h.i===x.i)));
+  const art=f?a.classicFieldFxArt(f,v):a.classicSummonArt(s,v);assert.ok(!/NaN|Infinity|undefined/.test(art));
+  const miss={...v,hits:[]};assert.equal(a.classicFieldFxPlan(miss,project,rect),null);assert.equal(a.classicSummonPlan(miss,project,rect),null);
+ }assert.ok(html.includes('.arena[data-paused="1"] :is(.classic-field-mark,.classic-field-bolt){animation-play-state:paused!important}'));
+});

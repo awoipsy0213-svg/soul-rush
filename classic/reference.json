@@ -1,6 +1,6 @@
 {
   "edition": "classic-reference-v1",
-  "version": "0.7.3",
+  "version": "0.7.4",
   "combat": {
     "limit": 24,
     "speedCap": 200,
