@@ -26,19 +26,19 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: soul-rush-classic-v078-ui-screenshots
+          name: soul-rush-classic-v079-ui-screenshots
           path: |
             ui-screenshots/
             classic-ui-screenshots/
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: classic-v078-real-play-demo
+          name: classic-v079-real-play-demo
           path: classic-demo-recording/
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: soul-rush-classic-v078-playable
+          name: soul-rush-classic-v079-playable
           path: |
             index.html
             legacy.html
