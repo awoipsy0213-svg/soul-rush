@@ -1,6 +1,6 @@
 {
   "edition": "classic-reference-v1",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "combat": {
     "limit": 24,
     "speedCap": 200,
@@ -162,6 +162,14 @@
       "bossScreen": {
         "url": "https://www.tamindir.com/indir/rune-rider/",
         "type": "AREA30の紹介画像"
+      },
+      "artPortfolioMotion": {
+        "url": "https://www.behance.net/gallery/66921429/Rune-Rider-UI-Weapons-Helmets-and-/modules/391945733",
+        "type": "原作担当者の剣の振りかぶり公開GIF（取得できた静止プレビュー）"
+      },
+      "rawgGear": {
+        "url": "https://rawg.io/games/rune-rider",
+        "type": "公開装備画面スクリーンショット"
       }
     },
     "numeric": [
