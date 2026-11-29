@@ -1,4 +1,4 @@
-# SOUL RUSH CLASSIC — 本番版 0.8.0
+# SOUL RUSH CLASSIC — 本番版 0.8.1
 
 - [本番プレイURL](https://awoipsy0213-svg.github.io/soul-rush/) — 24秒戦闘・原作参考再構築
 - [CLASSIC直接起動](https://awoipsy0213-svg.github.io/soul-rush/classic/)
