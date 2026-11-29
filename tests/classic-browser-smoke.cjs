@@ -39,12 +39,19 @@ async function until(fn,ms=10000){const end=Date.now()+ms;while(Date.now()<end){
   const screen=async(width,height)=>{await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600,screenWidth:width,screenHeight:height});await sleep(80)};
   const navVisible=async()=>assert.ok(await evaluate('(()=>{const n=document.getElementById("classicNav");const r=n.getBoundingClientRect();return !n.hidden&&r.height>=35&&r.bottom<=innerHeight+1})()'));
   for(const [w,h] of [[390,844],[375,667],[320,568],[1280,800]]){
-    await screen(w,h);await noOverflow('terminalScene');await navVisible();assert.ok(await evaluate('(()=>{const p=document.getElementById("classicHomeView"),q=classicHomePreview(state),a=document.getElementById("classicHomeEnemyPreview");return p.dataset.previewKind===q.kind&&a.querySelectorAll(".classic-preview-enemy").length===q.enemies.length&&p.style.getPropertyValue("--classic-region-farMask").includes("data:image/svg+xml")})()'));
+    await screen(w,h);await noOverflow('terminalScene');await navVisible();assert.ok(await evaluate('(()=>{const a=[...document.querySelectorAll("#classicNav button")],r=a.map(x=>x.getBoundingClientRect());return a[0].dataset.action==="characters"&&a[2].dataset.action==="start"&&r.every((p,i)=>i===0||p.left>=r[i-1].right-1)})()'));assert.ok(await evaluate('(()=>{const p=document.getElementById("classicHomeView"),q=classicHomePreview(state),a=document.getElementById("classicHomeEnemyPreview");return p.dataset.previewKind===q.kind&&a.querySelectorAll(".classic-preview-enemy").length===q.enemies.length&&p.style.getPropertyValue("--classic-region-farMask").includes("data:image/svg+xml")})()'));
     assert.equal(await evaluate('document.querySelectorAll("#heroSockets .socket").length'),5);
     assert.ok(await evaluate('(()=>{const a=document.querySelector(".hero-board").getBoundingClientRect();return [...document.querySelectorAll("#heroSockets .socket")].every(e=>{const r=e.getBoundingClientRect();return r.width>=18&&r.left>=a.left-1&&r.right<=a.right+1&&r.top>=a.top-1&&r.bottom<=a.bottom+1})})()'),'weapon sockets visible');
     assert.equal(await evaluate('document.getElementById("classicHomeView").dataset.region'),"forest");await screenshot('classic-home-'+w+'x'+h);{const before=await evaluate('JSON.stringify(state)'),saved=await evaluate('localStorage.getItem(SAVE_KEY)');await click('#areaJumpBtn');assert.ok(await evaluate('(()=>{const d=document.getElementById("areaDialog").getBoundingClientRect(),nodes=[...document.querySelectorAll(".classic-area-tile")];return d.width<=innerWidth&&d.height<=innerHeight&&nodes.length>0&&nodes.every(x=>x.getBoundingClientRect().width>=30&&x.getBoundingClientRect().height>=40)})()'));await screenshot('classic-area-picker-'+w+'x'+h);await click('[data-action="area-close"]');assert.equal(await evaluate('JSON.stringify(state)'),before);assert.equal(await evaluate('localStorage.getItem(SAVE_KEY)'),saved)}
   }
   await screen(390,844);
+  {const before=await evaluate('JSON.stringify(state)'),saved=await evaluate('localStorage.getItem(SAVE_KEY)');await evaluate('(()=>{const s=document.documentElement.style;for(const [key,value] of Object.entries({top:30,right:8,bottom:20,left:12}))s.setProperty("--classic-safe-"+key,value+"px")})()');try{
+    assert.ok(await evaluate('(()=>{const a=document.getElementById("app"),s=getComputedStyle(a),b=document.getElementById("topbar").getBoundingClientRect(),n=document.getElementById("classicNav").getBoundingClientRect();return s.paddingTop==="30px"&&s.paddingBottom==="20px"&&s.paddingLeft==="12px"&&s.paddingRight==="8px"&&b.top>=30&&n.bottom<=innerHeight-19})()'));
+    await noOverflow('terminalScene');await screenshot('classic-home-safe-area');await click('#areaJumpBtn');
+    assert.ok(await evaluate('(()=>{const r=document.getElementById("areaDialog").getBoundingClientRect();return r.top>=30&&r.bottom<=innerHeight-20&&r.left>=12&&r.right<=innerWidth-8})()'));
+    await click('[data-action="area-close"]');await click('#classicNav [data-action="characters"]');await scene('characters');assert.equal(await evaluate('document.getElementById("navGearButton").getAttribute("aria-current")'),"page");await noOverflow('charactersScene');await click('#backBtn');await scene('terminal');
+    assert.equal(await evaluate('JSON.stringify(state)'),before);assert.equal(await evaluate('localStorage.getItem(SAVE_KEY)'),saved);
+  }finally{await evaluate('(()=>{for(const k of ["top","right","bottom","left"])document.documentElement.style.removeProperty("--classic-safe-"+k)})()')}}
   await click('#classicNav [data-action="characters"]');await scene('characters');await noOverflow('charactersScene');
   assert.equal(await evaluate('document.querySelectorAll(".character-card").length'),7);
   assert.equal(await evaluate('getComputedStyle(document.getElementById("characters")).gridTemplateColumns.split(" ").length'),2);
@@ -144,7 +151,7 @@ async function until(fn,ms=10000){const end=Date.now()+ms;while(Date.now()<end){
   await click('#enterBtn');await scene('terminal');assert.equal(await evaluate('JSON.parse(localStorage.getItem(SAVE_KEY)).gems'),JSON.parse(saved).gems);
   await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
   // Production PWA: preserve both editions across root routing and offline reloads.
-  await until(()=>evaluate('caches.keys().then(keys=>keys.some(k=>k.endsWith(":production-0.7.6")))'),15000);
+  await until(()=>evaluate('caches.keys().then(keys=>keys.some(k=>k.endsWith(":production-0.7.7")))'),15000);
   const both=await evaluate('JSON.stringify(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))');
   await send('Page.navigate',{url:productionUrl+'?mode=legacy'});
   await until(()=>evaluate('location.pathname.endsWith("/legacy.html")&&typeof SAVE_KEY!=="undefined"&&SAVE_KEY==="soul_rush_prototype_v9"'));

@@ -1102,3 +1102,18 @@ test('saved build comparison only permits current comparison selection and succe
  a.dispatch('stage-info');a.dispatch('compare-use',{index:'1'});assert.equal(a.snapshot(),before);a.dispatch('compare-open');const save=e.context.localStorage.setItem;e.context.localStorage.setItem=()=>{throw Error('denied')};a.dispatch('compare-use',{index:'1'});assert.equal(a.snapshot(),before);e.context.localStorage.setItem=save;
  a.state().presets[1].equip=[];const changed=a.snapshot();a.dispatch('compare-use',{index:'1'});assert.equal(a.snapshot(),changed);a.dispatch('compare-open');a.dispatch('compare-use',{index:'1'});assert.equal(a.state().preset,1);assert.equal(e.el('infoDialog').open,false);
 });
+
+test('reference equipment navigation is bottom left with current inventory notification and unchanged actions',()=>{
+ const nav=html.match(/<nav class="classic-nav" id="classicNav"[\s\S]*?<\/nav>/)[0],order=[...nav.matchAll(/<button[^>]*data-action="([^"]+)"/g)].map(x=>x[1]);
+ assert.deepEqual(order,['characters','gift-open','start','classic-helmet','shop-open']);assert.ok(nav.indexOf('classicGearNew')<nav.indexOf('navGift'));assert.ok(nav.includes('id="navGearButton"'));
+ const s=makeFresh();s.souls.haste=1;s.newSouls=['haste'];const e=environment({'soul_rush_classic_v9':s}),a=e.api;a.dispatch('enter');const before=a.snapshot(),saved=JSON.stringify([...e.storage]);
+ assert.equal(e.el('classicGearNew').dataset.count,'1');assert.equal(e.el('classicGearNew').hidden,false);a.dispatch('characters');assert.equal(a.scene(),'characters');a.dispatch('gear-back');assert.equal(a.scene(),'terminal');assert.equal(a.snapshot(),before);assert.equal(JSON.stringify([...e.storage]),saved);
+ const f=environment();f.api.dispatch('enter');assert.equal(f.el('classicGearNew').dataset.count,'0');assert.equal(f.el('classicGearNew').hidden,true);
+});
+test('all scene and dialog safe areas use shared nonpersistent CSS variables',()=>{
+ for(const side of ['top','right','bottom','left'])assert.ok(html.includes('--classic-safe-'+side+':env(safe-area-inset-'+side+',0px)'));
+ assert.ok(html.includes('#app:not([data-scene="title"]){padding:var(--classic-safe-top) var(--classic-safe-right) var(--classic-safe-bottom) var(--classic-safe-left)}'));
+ assert.ok(html.includes('#app[data-scene="title"]{padding:max(7px,var(--classic-safe-top))'));
+ assert.ok(html.includes('#app dialog{position:fixed;inset:var(--classic-safe-top) var(--classic-safe-right) var(--classic-safe-bottom) var(--classic-safe-left)'));
+ assert.ok(html.includes('100dvh - var(--classic-safe-top) - var(--classic-safe-bottom) - 36px'));
+});
