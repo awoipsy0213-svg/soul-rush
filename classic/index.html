@@ -985,6 +985,34 @@ button{border-radius:4px;background:#404144;color:#f0eee4;border:1px solid #6e6e
 #app #battleScene .arena[data-fx="low"] .goal-marker svg{filter:none}
 @media(max-height:650px){#app #battleScene .goal-marker{width:44px;height:66px}#app #battleScene .classic-goal-cue{font-size:9px;padding:0 3px}}
 @media(prefers-reduced-motion:reduce){#app #battleScene .classic-goal-pulse{opacity:1!important}#app #battleScene .goal-marker svg{filter:none!important}}
+
+/* 0.8.3: arena pose and damage are derived from replay time, no forced reflow. */
+#app #arenaDialog .arena-duel{position:relative;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px;padding:6px;background:linear-gradient(#464c50 0 72%,#323535 72%);border:1px solid #77766a;border-radius:4px}
+#app #arenaDialog .classic-duel-side{display:grid;gap:3px;align-content:start;justify-items:stretch}
+#app #arenaDialog .classic-duel-label{color:#f0d984;font-weight:900;font-size:10px;letter-spacing:.08em}
+#app #arenaDialog .classic-duel-stage{position:relative;height:clamp(62px,24vw,104px);display:grid;place-items:end center;overflow:hidden;border-bottom:2px solid #737063}
+#app #arenaDialog .classic-duel-actor{width:100%;max-width:150px;transform:translateX(var(--duel-shift,0px)) rotate(var(--duel-lean,0deg));transform-origin:center bottom;filter:brightness(calc(1 + var(--duel-flash,0)*.45))}
+#app #arenaDialog .classic-duel-actor>svg{max-width:100%;width:100%;display:block;height:auto}
+#app #arenaDialog .classic-duel-enemy .classic-duel-actor{transform:scaleX(-1) translateX(var(--duel-shift,0px)) rotate(var(--duel-lean,0deg))}
+#app #arenaDialog .classic-duel-actor .rider-arm{transform-box:view-box;transform-origin:59px 54px;transform:rotate(var(--duel-arm,0deg))}
+#app #arenaDialog .classic-duel-actor[data-phase="down"]{opacity:.48;filter:grayscale(.8)}
+#app #arenaDialog .classic-duel-vs{position:absolute;top:43%;left:50%;transform:translate(-50%,-50%);font-size:12px;font-weight:950;background:#292b27;color:#e9d16d;border:1px solid #8f8355;padding:2px 3px;border-radius:3px;pointer-events:none}
+#app #arenaDialog .classic-duel-damage{top:12%;transform:translate(-50%,var(--duel-rise,0px));opacity:var(--duel-opacity,0);animation:none!important;font-size:clamp(12px,4vw,19px);z-index:2}
+#app #arenaDialog .classic-duel-damage[data-live="0"]{visibility:hidden}
+#app #arenaDialog .classic-duel-side[data-hp-state="danger"] .meter i{background:#d56c58}
+#app #arenaDialog .classic-duel-side>strong{font-size:11px;overflow-wrap:anywhere}
+#app #arenaDialog .classic-duel-side>small{font-size:10px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#app #arenaDialog .classic-duel-status{text-align:center;color:#e7d392;font-size:10px;font-weight:900;margin:3px 0}
+#app #arenaDialog .classic-duel-final{display:grid;gap:4px}
+#app #arenaDialog .classic-duel-final-side{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
+#app #arenaDialog .classic-duel-final-side small{grid-column:1/-1;overflow-wrap:anywhere}
+#app #arenaDialog .classic-duel-final-side .meter{height:6px;margin:0}
+#app #arenaDialog .classic-duel-final-side:last-child .meter i{background:#d98974}
+#app #arenaDialog .classic-duel-final-side b{font-size:10px}
+#app #arenaDialog .arena-duel[data-fx="low"] .classic-duel-actor{transform:none;filter:none}
+#app #arenaDialog .arena-duel[data-fx="low"] .classic-duel-enemy .classic-duel-actor{transform:scaleX(-1)}
+#app #arenaDialog .arena-duel[data-fx="low"] .rider-arm{transform:none}
+@media(prefers-reduced-motion:reduce){#app #arenaDialog .classic-duel-actor{transform:none!important;filter:none!important}#app #arenaDialog .classic-duel-enemy .classic-duel-actor{transform:scaleX(-1)!important}#app #arenaDialog .classic-duel-actor .rider-arm{transform:none!important}#app #arenaDialog .classic-duel-damage{display:none!important}}
 </style></head><body>
 
 <div id="app" class="app" data-scene="title">
@@ -995,7 +1023,7 @@ button{border-radius:4px;background:#404144;color:#f0eee4;border:1px solid #6e6e
 </header>
 <div id="saveWarning" class="save-warning" hidden></div><div id="demoBanner" class="classic-demo-banner" hidden>DEMO · NO SAVE</div>
 <section id="titleScreen" class="screen title-screen" aria-label="タイトル">
-  <div class="eyebrow">24 SECOND · WEAPON BUILD RPG</div><div class="title-logo">SOUL<br>RUSH <span class="classic-word">CLASSIC</span></div><div class="subtitle">本番版 · 非公式参考再構築</div><div id="titleArt" class="title-art"></div><button class="primary" id="enterBtn" data-action="enter">冒険開始</button><div id="classicDemoPanel" class="classic-demo-panel" hidden><p>DEMO · 育成済み装備で実演。通常のセーブには影響しません。</p><div class="classic-demo-options"><button data-action="demo-select" data-id="29">AREA 29<br><small>高速攻撃</small></button><button data-action="demo-select" data-id="30">AREA 30<br><small>大型ボス</small></button><button data-action="demo-select" data-id="20">AREA 20<br><small>310体</small></button><button data-action="demo-select" data-id="60">AREA 60<br><small>障壁</small></button><button data-action="demo-select" data-id="40">AREA 40<br><small>一撃撃破</small></button><button data-action="demo-select" data-id="80">AREA 80<br><small>6秒決戦</small></button></div><button data-action="demo-preview" class="ghost">装備を確認する</button><a href="./">通常版に戻る</a></div><div class="version">VERSION CLASSIC 0.8.2 · <a id="classicLegacyLink" href="../legacy.html">旧版30秒</a></div><button class="ghost" data-action="settings" style="width:auto;min-height:32px;font-size:11px">設定・セーブ</button>
+  <div class="eyebrow">24 SECOND · WEAPON BUILD RPG</div><div class="title-logo">SOUL<br>RUSH <span class="classic-word">CLASSIC</span></div><div class="subtitle">本番版 · 非公式参考再構築</div><div id="titleArt" class="title-art"></div><button class="primary" id="enterBtn" data-action="enter">冒険開始</button><div id="classicDemoPanel" class="classic-demo-panel" hidden><p>DEMO · 育成済み装備で実演。通常のセーブには影響しません。</p><div class="classic-demo-options"><button data-action="demo-select" data-id="29">AREA 29<br><small>高速攻撃</small></button><button data-action="demo-select" data-id="30">AREA 30<br><small>大型ボス</small></button><button data-action="demo-select" data-id="20">AREA 20<br><small>310体</small></button><button data-action="demo-select" data-id="60">AREA 60<br><small>障壁</small></button><button data-action="demo-select" data-id="40">AREA 40<br><small>一撃撃破</small></button><button data-action="demo-select" data-id="80">AREA 80<br><small>6秒決戦</small></button></div><button data-action="demo-preview" class="ghost">装備を確認する</button><a href="./">通常版に戻る</a></div><div class="version">VERSION CLASSIC 0.8.3 · <a id="classicLegacyLink" href="../legacy.html">旧版30秒</a></div><button class="ghost" data-action="settings" style="width:auto;min-height:32px;font-size:11px">設定・セーブ</button>
 </section>
 <section id="terminalScene" class="screen home-screen" hidden aria-label="ビルド">
   <div class="stage-panel panel"><button id="prevStage" data-action="stage-prev" aria-label="前のステージ">‹</button><div class="stage-center"><select id="stageSelect" class="stage-select" aria-label="通常ステージ選択"></select><div class="stage-meta" id="stageMeta"></div><small id="stageAdvice" class="stage-advice"></small></div><button id="nextStage" data-action="stage-next" aria-label="次のステージ">›</button></div>
@@ -1024,7 +1052,7 @@ button{border-radius:4px;background:#404144;color:#f0eee4;border:1px solid #6e6e
 </section>
 <nav class="classic-nav" id="classicNav" aria-label="メインメニュー" hidden><button id="navGearButton" data-action="characters" aria-label="装備"><span id="navGear"></span><small>GEAR</small><b class="classic-new-dot" id="classicGearNew" hidden>N</b></button><button data-action="gift-open" aria-label="報酬"><span id="navGift"></span><small>GIFT</small><b class="classic-new-dot" id="classicGiftReady" hidden>N</b></button><button class="classic-play" data-action="start" aria-label="戦闘開始"><span id="navPlay"></span><small>START</small></button><button data-action="classic-helmet" aria-label="ヘルメット"><span id="navHelmet"></span><small>HELMET</small></button><button data-action="shop-open" aria-label="ショップ"><span id="navShop"></span><small>SHOP</small></button></nav><div id="toast" class="toast" hidden role="status"></div>
 <dialog id="pauseDialog"><h2>ポーズ</h2><p>戦闘時間を停止しています。</p><div class="setting-row"><b>攻撃範囲・実命中表示</b><button id="battleRangeToggle" data-action="battle-range-toggle" aria-pressed="false">OFF</button></div><p class="muted" style="font-size:10px">緑線：接敵距離、紫帯：通常射程、菱形：直近の実命中（無効は紫）。軽量演出では射程のみ。</p><div class="dialog-actions"><button class="primary" data-action="resume">再開する</button><button data-action="pause-settings">設定</button><button class="danger" data-action="abort">中止して報酬を受け取る</button></div></dialog>
-<dialog id="settingsDialog"><h2>設定</h2><div class="setting-row"><b>効果音</b><button id="soundToggle" data-action="sound">ON</button></div><div class="setting-row"><b>BGM</b><button id="musicToggle" data-action="music">ON</button></div><div class="classic-audio-mix"><div class="classic-volume-row"><span>効果音 音量</span><button id="soundVolumeDown" data-action="audio-volume" data-id="sound-down" aria-label="効果音 音量を下げる">−</button><output id="soundVolumeText" aria-live="polite">100%</output><button id="soundVolumeUp" data-action="audio-volume" data-id="sound-up" aria-label="効果音 音量を上げる">＋</button></div><div class="classic-volume-row"><span>BGM 音量</span><button id="musicVolumeDown" data-action="audio-volume" data-id="music-down" aria-label="BGM 音量を下げる">−</button><output id="musicVolumeText" aria-live="polite">100%</output><button id="musicVolumeUp" data-action="audio-volume" data-id="music-up" aria-label="BGM 音量を上げる">＋</button></div></div><p class="muted" style="font-size:10px;margin:3px 0">音量は従来設定を100%とする相対値。ボス専用BGMは独自合成、通常戦・ホームはCC0楽曲。軽量演出でも音声は個別設定に従います。</p><div class="setting-row"><b>戦闘演出</b><button id="fxToggle" data-action="fx-mode">標準</button></div><div id="saveSettings"><p id="saveStatus"></p><div class="dialog-split"><button data-action="export">セーブ出力</button><button data-action="import">セーブ復元</button></div><p>CLASSIC専用のセーブです。旧版のセーブは別領域に保持されます。旧版の続きはタイトルから「旧版30秒」を開いてください。</p><button class="ghost" data-action="title">タイトルに戻る</button><p><a href="../assets/CREDITS.html" target="_blank" rel="noopener">素材クレジット</a> · vCLASSIC 0.8.2 · 原作参考再構築</p></div><div class="dialog-actions"><button class="primary" data-action="close-settings">閉じる</button></div></dialog>
+<dialog id="settingsDialog"><h2>設定</h2><div class="setting-row"><b>効果音</b><button id="soundToggle" data-action="sound">ON</button></div><div class="setting-row"><b>BGM</b><button id="musicToggle" data-action="music">ON</button></div><div class="classic-audio-mix"><div class="classic-volume-row"><span>効果音 音量</span><button id="soundVolumeDown" data-action="audio-volume" data-id="sound-down" aria-label="効果音 音量を下げる">−</button><output id="soundVolumeText" aria-live="polite">100%</output><button id="soundVolumeUp" data-action="audio-volume" data-id="sound-up" aria-label="効果音 音量を上げる">＋</button></div><div class="classic-volume-row"><span>BGM 音量</span><button id="musicVolumeDown" data-action="audio-volume" data-id="music-down" aria-label="BGM 音量を下げる">−</button><output id="musicVolumeText" aria-live="polite">100%</output><button id="musicVolumeUp" data-action="audio-volume" data-id="music-up" aria-label="BGM 音量を上げる">＋</button></div></div><p class="muted" style="font-size:10px;margin:3px 0">音量は従来設定を100%とする相対値。ボス専用BGMは独自合成、通常戦・ホームはCC0楽曲。軽量演出でも音声は個別設定に従います。</p><div class="setting-row"><b>戦闘演出</b><button id="fxToggle" data-action="fx-mode">標準</button></div><div id="saveSettings"><p id="saveStatus"></p><div class="dialog-split"><button data-action="export">セーブ出力</button><button data-action="import">セーブ復元</button></div><p>CLASSIC専用のセーブです。旧版のセーブは別領域に保持されます。旧版の続きはタイトルから「旧版30秒」を開いてください。</p><button class="ghost" data-action="title">タイトルに戻る</button><p><a href="../assets/CREDITS.html" target="_blank" rel="noopener">素材クレジット</a> · vCLASSIC 0.8.3 · 原作参考再構築</p></div><div class="dialog-actions"><button class="primary" data-action="close-settings">閉じる</button></div></dialog>
 <dialog id="backupDialog"><h2 id="backupTitle">セーブ出力</h2><p id="backupHint"></p><textarea id="backupText" class="backup-text" aria-label="セーブJSON"></textarea><input id="backupFile" type="file" accept=".json,application/json" hidden><p id="backupError" role="alert"></p><div id="backupActions" class="dialog-actions"></div></dialog>
 <dialog id="arenaDialog"><h2>ARENA · 連勝戦</h2><div id="arenaContent"></div><div id="arenaActions" class="dialog-actions"></div></dialog><dialog id="giftDialog"><h2>GIFT · 贈り物</h2><div id="giftContent"></div><div id="giftActions" class="dialog-actions"></div></dialog><dialog id="ornamentDialog"><h2>HELMET · ヘルメット</h2><div id="ornamentContent"></div><div class="dialog-actions"><button data-action="ornament-close">閉じる</button></div></dialog><dialog id="areaDialog"><h2>AREA選択</h2><p id="areaRange"></p><label for="areaInput">移動先の番号</label><input type="number" inputmode="numeric" id="areaInput" min="1" step="1" aria-label="移動先のAREA番号"><p id="areaError" role="alert"></p><div id="classicAreaPicker" class="classic-area-picker"></div><div class="dialog-actions"><button id="classicAreaGo" class="primary" data-action="area-go">移動</button><button data-action="area-latest">最新AREAへ</button><button data-action="farm-open" data-id="area">周回候補</button><button data-action="area-close">閉じる</button></div></dialog><dialog id="shopDialog"><h2>SHOP · 物資</h2><div id="shopContent"></div><div class="dialog-actions"><button data-action="shop-close">閉じる</button></div></dialog><dialog id="workshopDialog"><h2>ルーン工房</h2><p class="muted">余った重複素材を欠片に変換し、必要なルーンを入手・補充できます。</p><label for="workshopSoul">対象のルーン</label><select id="workshopSoul" aria-label="工房の対象ルーン"></select><div id="workshopContent"></div><div class="dialog-actions"><button class="primary" data-action="workshop-close">閉じる</button></div></dialog><dialog id="infoDialog"><h2 id="infoTitle"></h2><div id="infoContent"></div><div class="dialog-actions"><button class="primary" data-action="close-info">閉じる</button></div></dialog>
 </div>
@@ -3092,9 +3120,51 @@ function classicArenaFrame(r,t,index=0){
  const v=timeline[j];
  return {index:j,time,player:v.player,enemy:v.enemy,playerDamage:Math.max(0,old.player-v.player),enemyDamage:Math.max(0,old.enemy-v.enemy),playerPct:clamp(v.player/r.playerHP*100,0,100),enemyPct:clamp(v.enemy/r.enemyHP*100,0,100)};
 }
-function classicArenaDamage(id,damage){
- const el=$(id);if(!el||damage<=0)return;
- el.textContent='−'+shortNum(damage);el.dataset.hit='1';el.style.animation='none';void el.offsetWidth;el.style.animation='';
+// The arena engine stores HP snapshots, not individual attack sources.
+ // These are visual reactions to confirmed HP changes, never simulated extra hits.
+function classicArenaMotion(r,p,enabled=true){
+ const recent={player:null,enemy:null},limit=.32;
+ for(let i=p.index;enabled&&i>0;i--){
+  const v=r.timeline[i],old=r.timeline[i-1],age=Math.max(0,p.time-v.t);
+  if(age>=limit)break;
+  for(const side of ['player','enemy'])if(!recent[side]&&old[side]>v[side])recent[side]={age,damage:old[side]-v[side]};
+  if(recent.player&&recent.enemy)break;
+ }
+ const pose=(side,other,id)=>{
+  const hit=recent[side],deal=recent[other],duration=Math.min(.28,motionProfile(id).duration/1000),active=!!deal&&deal.age<duration,flinch=hit?Math.max(0,1-hit.age/.19):0,down=p[side]<=0,stroke=active&&!down?classicWeaponStroke(id,deal.age/duration):{arm:0,reach:0,lean:0,weight:0},rig=classicRiderRig(id);
+  return {phase:down?'down':active&&flinch>0?'clash':active?'attack':flinch>0?'hit':'idle',shift:down?0:stroke.reach*5-flinch*4,arm:down?0:rig.swing*stroke.arm,lean:down?0:rig.lean*stroke.lean-flinch*4,flash:flinch,damage:hit?.damage||0,opacity:hit?clamp(1-hit.age/limit,0,1):0,rise:hit?-18*hit.age/limit:0,fresh:!!hit&&hit.age<.18};
+ };
+ return {player:pose('player','enemy',r.player),enemy:pose('enemy','player',r.opp.id)};
+}
+function classicArenaLiveHtml(r,ornament='none',fx='normal'){
+ const side=(key,id,hp,helmet)=>'<div id="duel'+key+'Side" class="classic-duel-side'+(key==='Enemy'?' classic-duel-enemy':'')+'"><small class="classic-duel-label">'+(key==='Enemy'?'CPU':'YOU')+'</small><div class="classic-duel-stage"><div id="duel'+key+'Actor" class="classic-duel-actor">'+riderArt(id,helmet)+'</div><span class="classic-duel-damage" id="duel'+key+'Damage" aria-hidden="true"></span></div><strong>'+mdef(id).name+'</strong><div class="meter '+(key==='Enemy'?'hp-enemy':'')+'"><i id="duel'+key+'"></i></div><small id="duel'+key+'HP">'+shortNum(hp)+' / '+shortNum(hp)+'</small></div>';
+ return '<p id="duelClock" class="classic-duel-clock">'+ARENA_LIMIT.toFixed(2)+'秒</p><div id="classicArenaLive" class="arena-duel" data-fx="'+(fx==='low'?'low':'normal')+'">'+side('Player',r.player,r.playerHP,ornament)+side('Enemy',r.opp.id,r.enemyHP,'none')+'<span class="classic-duel-vs" aria-hidden="true">VS</span></div><p id="classicDuelStatus" class="classic-duel-status">AUTO BATTLE</p>';
+}
+function classicPaintArenaFrame(r,p,enabled=true){
+ const q=classicArenaMotion(r,p,enabled),live=$('classicArenaLive'),label=$('classicDuelStatus');
+ classicGaugeDataset(live,'fx',enabled?'normal':'low');writeText('duelClock',Math.max(0,ARENA_LIMIT-p.time).toFixed(2)+'秒');
+ for(const [key,side] of [['Player','player'],['Enemy','enemy']]){
+  const a=$('duel'+key+'Actor'),d=$('duel'+key+'Damage'),v=q[side],node=$('duel'+key+'Side');
+  classicGaugeDataset(node,'phase',v.phase);classicGaugeDataset(node,'hpState',p[side]<=0?'down':p[side+'Pct']<=25?'danger':'normal');
+  writeWidth('duel'+key,p[side+'Pct']+'%');writeText('duel'+key+'HP',shortNum(p[side])+' / '+shortNum(r[side+'HP']));
+  classicGaugeDataset(a,'phase',v.phase);
+  for(const [k,value,suffix] of [['shift',v.shift,'px'],['arm',v.arm,'deg'],['lean',v.lean,'deg'],['flash',v.flash,'']]){
+   const x=value.toFixed(3)+suffix;if(a.dataset[k]!==x){a.dataset[k]=x;a.style.setProperty('--duel-'+k,x)}
+  }
+  classicGaugeDataset(d,'live',v.damage>0?'1':'0');writeText('duel'+key+'Damage',v.damage>0?'−'+shortNum(v.damage):'');
+  const mark=v.opacity.toFixed(3)+':'+v.rise.toFixed(3);if(d.dataset.pose!==mark){d.dataset.pose=mark;d.style.setProperty('--duel-opacity',v.opacity.toFixed(3));d.style.setProperty('--duel-rise',v.rise.toFixed(3)+'px')}
+ }
+ writeText('classicDuelStatus',p.player<=0||p.enemy<=0?'BATTLE END':q.player.phase==='clash'||q.enemy.phase==='clash'?'CLASH':'AUTO BATTLE');
+ return q;
+}
+function classicArenaOutcome(r){
+ const playerPct=clamp(r.playerLeft/r.playerHP*100,0,100),enemyPct=clamp(r.enemyLeft/r.enemyHP*100,0,100),reason=r.playerLeft<=0&&r.enemyLeft<=0?'double-ko':r.playerLeft<=0||r.enemyLeft<=0?'ko':playerPct===enemyPct?'tie':'hp';
+ return {playerPct,enemyPct,reason,win:r.win,elapsed:r.elapsed};
+}
+function classicArenaOutcomeHtml(r){
+ const q=classicArenaOutcome(r),reason={'double-ko':'双方HP 0','ko':'HP 0で決着','tie':'残HP率同率','hp':'残HP率による判定'}[q.reason];
+ const side=(name,p,left,hp)=>'<div class="classic-duel-final-side"><small>'+name+' · '+shortNum(left)+' / '+shortNum(hp)+'</small><div class="meter"><i style="width:'+p+'%"></i></div><b>'+p.toFixed(1)+'%</b></div>';
+ return '<div class="classic-duel-final" data-reason="'+q.reason+'"><small>'+reason+' · '+q.elapsed.toFixed(2)+'秒</small>'+side('YOU',q.playerPct,r.playerLeft,r.playerHP)+side('CPU',q.enemyPct,r.enemyLeft,r.enemyHP)+'</div>';
 }
 function classicArenaModel(s){
  if(!s.arena)return null;const a=s.arena,o=arenaOpponent(s),r=arenaRewards(a.wins),cap=a.wins>=ARENA_MAX_WINS,interval=BALANCE_MASTER.arena.monsterEvery,next=cap?null:arenaRewards(a.wins+1),milestone=Math.min(ARENA_MAX_WINS,(Math.floor(a.wins/interval)+1)*interval);
@@ -3104,7 +3174,7 @@ function classicArenaModel(s){
 }
 function classicArenaRewardTiles(r){return '<div class="classic-economy-tiles">'+classicEconomyTile('gold','ゴールド',r.gold)+classicEconomyTile('rune','ルーン',r.runes)+classicEconomyTile('weapon','武器',r.weapons)+'</div>'}
 function classicArenaFighterCard(p,label){return '<div class="classic-arena-fighter"><small>'+label+'</small><div class="classic-arena-weapon">'+weaponArt(p.id)+'</div><strong>'+mdef(p.id).name+' Lv.'+num(p.level)+'</strong><div class="classic-arena-stats"><span>HP '+shortNum(p.hp)+'</span><span>ATK '+shortNum(p.atk)+'</span><span>SPD '+p.spd.toFixed(2)+'</span></div><div class="classic-arena-runes">'+p.runes.map(([id,lv])=>'<span title="'+sdef(id).name+'">'+soulIcon(id)+'<small>Lv.'+num(lv)+'</small></span>').join('')+'</div></div>'}
-function classicArenaResult(r){if(!r)return '';const lost=arenaRewards(r.previousWins);return '<div class="classic-duel-result" data-win="'+(r.win?'1':'0')+'"><strong>'+(r.win?'WIN · '+num(r.wins)+'連勝':'LOSE · 連勝終了')+'</strong><small>'+r.elapsed.toFixed(2)+'秒 · 残りHP '+shortNum(r.playerLeft)+' / '+shortNum(r.enemyLeft)+'</small>'+(r.win?'':'<p>消失した未受取報酬</p>'+classicArenaRewardTiles(lost))+'</div>'}
+function classicArenaResult(r){if(!r)return '';const lost=arenaRewards(r.previousWins);return '<div class="classic-duel-result" data-win="'+(r.win?'1':'0')+'"><strong>'+(r.win?'WIN · '+num(r.wins)+'連勝':'LOSE · 連勝終了')+'</strong>'+classicArenaOutcomeHtml(r)+(r.win?'':'<p>消失した未受取報酬</p>'+classicArenaRewardTiles(lost))+'</div>'}
 function renderArena(){
  const a=state.arena,buttons=$('arenaActions'),notice=arenaNotice?'<p class="classic-economy-notice">'+arenaNotice+'</p>':'',last=classicArenaResult(arenaLastDuel),receipt=arenaReceipt?'<div class="arena-summary"><strong>'+num(arenaReceipt.wins)+'連勝の受取完了</strong>'+classicArenaRewardTiles(arenaReceipt)+classicRewardReceipt(arenaReceipt.items)+'</div>':'';
  if(!a){$('arenaContent').innerHTML=classicEconomyBanner('arena','ARENA','連勝チャレンジ · CPU対戦')+classicEconomyWallet(state)+'<p>入場料：'+ARENA_FEE+'赤宝石。勝利を重ねて撤退時に報酬を受け取ります。敗北すると未受取報酬は全て失われます。</p><p>最高連勝：'+num(state.arenaBest)+'</p>'+notice+last+classicReceiptPanel(arenaReceipt,receipt)+'<div class="arena-summary"><strong>10連勝の報酬</strong>'+classicArenaTrackHtml(0)+classicArenaRewardTiles(arenaRewards(10))+'<small>武器1個の獲得目標。相手はコンピューターが生成します。</small></div>';buttons.innerHTML='<button class="primary" data-action="arena-enter" '+(protectSave||state.gems<ARENA_FEE?'disabled':'')+'>'+ARENA_FEE+'赤宝石で入場</button><button data-action="arena-close">戻る</button>';return}
@@ -3117,7 +3187,24 @@ function openArena(){arenaNotice='';arenaReceipt=null;arenaLastDuel=null;renderA
 function arenaTransaction(change){if(protectSave)return null;const next=JSON.parse(JSON.stringify(state)),r=change(next);if(!r)return null;try{persistReplacement(next);wallet();return r}catch(e){saveOK=false;updateSaveStatus();showToast('保存できないため処理を中止しました');return null}}
 function handleArenaEnter(){if(!$('arenaDialog').open)return;if(arenaTransaction(s=>arenaEnter(s))){arenaNotice='';arenaReceipt=null;arenaLastDuel=null;renderArena()}}
 function handleArenaClaim(){if(!$('arenaDialog').open)return;const r=arenaTransaction(arenaClaim);if(!r)return;arenaReceipt=r;playSound('reward');arenaLastDuel=null;arenaNotice='';renderArena();if(scene==='terminal')renderHome();else if(scene==='characters')renderCharacters()}
-function handleArenaFight(){if(!$('arenaDialog').open)return;const r=arenaTransaction(arenaFight);if(!r)return;arenaBusy=true;syncMusic();playSound('launch');arenaNotice='';$('arenaActions').innerHTML='<button disabled>対戦中</button>';$('arenaContent').innerHTML='<p id="duelClock" class="classic-duel-clock">24.00秒</p><div class="arena-duel" data-fx="'+state.options.fx+'"><div class="classic-duel-side">'+riderArt(r.player)+'<span class="classic-duel-damage" id="duelPlayerDamage" aria-hidden="true"></span><strong>'+mdef(r.player).name+'</strong><div class="meter"><i id="duelPlayer"></i></div><small id="duelPlayerHP"></small></div><div class="classic-duel-side classic-duel-enemy">'+riderArt(r.opp.id)+'<span class="classic-duel-damage" id="duelEnemyDamage" aria-hidden="true"></span><strong>'+mdef(r.opp.id).name+'</strong><div class="meter hp-enemy"><i id="duelEnemy"></i></div><small id="duelEnemyHP"></small></div></div><p class="muted" style="text-align:center">オート対戦</p>';const start=performance.now();let index=0,previous=0;const tick=now=>{const p=classicArenaFrame(r,Math.max(0,(now-start)/1000),index),t=p.time;index=p.index;classicPlayClock(previous,t,ARENA_LIMIT,t>=r.elapsed);previous=t;$('duelClock').textContent=(ARENA_LIMIT-t).toFixed(2)+'秒';$('duelPlayer').style.width=p.playerPct+'%';$('duelEnemy').style.width=p.enemyPct+'%';if(state.options.fx!=='low'){classicArenaDamage('duelPlayerDamage',p.playerDamage);classicArenaDamage('duelEnemyDamage',p.enemyDamage)}if(p.enemyDamage>0||p.playerDamage>0)playSound('hit',p.enemyDamage>0?r.player:r.opp.id);$('duelPlayerHP').textContent=shortNum(p.player)+' / '+shortNum(r.playerHP);$('duelEnemyHP').textContent=shortNum(p.enemy)+' / '+shortNum(r.enemyHP);if(t<r.elapsed){arenaFrame=requestAnimationFrame(tick);return}arenaBusy=false;syncMusic();arenaFrame=0;arenaLastDuel=r;arenaReceipt=null;arenaNotice='';renderArena();playSound(r.win?'clear':'fail')};arenaFrame=requestAnimationFrame(tick)}
+function handleArenaFight(){
+ if(!$('arenaDialog').open)return;const r=arenaTransaction(arenaFight);if(!r)return;
+ arenaBusy=true;syncMusic();playSound('launch');arenaNotice='';$('arenaActions').innerHTML='<button disabled>対戦中</button>';
+ $('arenaContent').innerHTML=classicArenaLiveHtml(r,state.ornament,state.options.fx);
+ const start=performance.now();let index=0,previous=0;
+ classicPaintArenaFrame(r,classicArenaFrame(r,0),state.options.fx!=='low');
+ const tick=now=>{
+  const p=classicArenaFrame(r,Math.max(0,(now-start)/1000),index),t=p.time;index=p.index;
+  classicPlayClock(previous,t,ARENA_LIMIT,t>=r.elapsed);previous=t;
+  const q=classicPaintArenaFrame(r,p,state.options.fx!=='low');
+  // Even in low visual mode, only recent recorded HP changes may trigger sound.
+  const recent=state.options.fx==='low'?classicArenaMotion(r,p):q;
+  if(p.enemyDamage>0&&recent.enemy.fresh||p.playerDamage>0&&recent.player.fresh)playSound('hit',p.enemyDamage>0&&recent.enemy.fresh?r.player:r.opp.id);
+  if(t<r.elapsed){arenaFrame=requestAnimationFrame(tick);return}
+  arenaBusy=false;syncMusic();arenaFrame=0;arenaLastDuel=r;arenaReceipt=null;arenaNotice='';renderArena();playSound(r.win?'clear':'fail');
+ };arenaFrame=requestAnimationFrame(tick);
+}
+
 
 function rewardLabel(r){return num(r.gems)+'赤宝石 / ルーン '+num(r.souls)+'個 / '+shortNum(r.ether)+' E'}
 function classicGiftStatus(s,day=giftDay()){
