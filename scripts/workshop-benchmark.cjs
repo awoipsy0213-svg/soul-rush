@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path');
-const src=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8').match(/<script id="engine">([\s\S]*?)<\/script>/)[1];
+const src=fs.readFileSync(path.join(__dirname,'../legacy.html'),'utf8').match(/<script id="engine">([\s\S]*?)<\/script>/)[1];
 const rows=new Function(src+String.raw`
 function economyScenario(useWorkshop,rounds=60){const s=fresh();let spend=0,salvage=0,created=0,upgrades=0,clears=0,killTotal=0;
  for(let run=1;run<=rounds;run++){

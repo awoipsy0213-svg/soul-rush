@@ -1,4 +1,26 @@
-# SOUL RUSH - 魂の系譜
+# SOUL RUSH CLASSIC — 本番版 0.6.2
+
+- [本番プレイURL](https://awoipsy0213-svg.github.io/soul-rush/) — 24秒戦闘・原作参考再構築
+- [CLASSIC直接起動](https://awoipsy0213-svg.github.io/soul-rush/classic/)
+- [旧版 0.18.0（30秒）](https://awoipsy0213-svg.github.io/soul-rush/legacy.html)
+- [実演モード](https://awoipsy0213-svg.github.io/soul-rush/?demo=29) — 通常セーブに書き込みません
+- [CLASSIC仕様](classic/README.md) / [原作照合台帳](classic/FIDELITY.md) / [視覚監査](classic/VISUAL_AUDIT.md)
+- [公開・切り戻し手順](DEPLOYMENT.md)
+
+本番入口はCLASSICを起動します。旧版はタイトルの「旧版30秒」から続けられます。同一オリジンの旧セーブは維持し、両版は別の保存キーを使用します。別ルールの進行・資産は自動合算/変換しません。設定のJSONバックアップも版別です。インストール済みPWAはオンラインで更新してください。原作の全素材・内部値の完全一致は未確認です。
+
+## 本番構成
+
+- index.html: CLASSICを標準とする起動ルーター（?mode=legacy で旧版）
+- classic/index.html: 本番ゲーム（24秒、6秒特殊戦）
+- legacy.html: 旧ゲーム（30秒）、従来のマスター編集・テスト対象
+- sw.js: 本番ルート・両版のキャッシュ
+- classic/sw.js: 既存CLASSICのオフライン互換
+- manifest.webmanifest: 従来のアプリID/開始URL/スコープを維持した統一本番PWA
+
+以下は旧版 v0.18.0 の仕様記録です。CLASSICの仕様は上記リンクを参照してください。
+
+## 旧版仕様アーカイブ
 
 Version 0.18.0 — モンスター別戦闘演出・ボスHUD・ゴール進捗
 
@@ -41,8 +63,8 @@ v9の新キーへ非破壊移行。旧v1〜v8キーは保持。旧最速を保�
 
 ## 構成とテスト
 
-- index.html: HTML/CSS/純粋エンジン/UI/独自SVG
-- sw.js: オフライン用キャッシュ（0.18.0）
+- legacy.html: HTML/CSS/純粋エンジン/UI/独自SVG
+- sw.js: 本番統合キャッシュ
 - assets/: 既存素材・BGMとライセンス情報
 - data/master/: 10種類の編集用マスター
 - data/balance.json: 生成された統合マスター
@@ -60,4 +82,4 @@ node tests/browser-smoke.cjs
 v0.18は回帰試験・Chromium UI/オフライン・マスター同期試験をCIで実施。最新の結果とプレイ用ZIP/スクリーンショットはPR #1のActionsを参照。49条件の前版互換比較と105条件のビルド試算を実施。初期モスAREA1は26.72秒、130戦楽観試算でAREA129到達。原作数値・全AREA攻略・iPhone実機は未確認。
 原作の配信説明でデイリーギフト/Gift Run、2017年の攻略記事でヘルメット/ショップ連打による隠し外観を確認。具体的な仕様は仮設定。
 原作と同じシステムを優先し、武器はモンスター、ルーンは魂として置換。アリーナ報酬・9物資の価格と数量は2017年Ver.1.9のプレイヤー実測に基づく。武器/ルーンの正確な全種類・効果量・必要素材数・対戦HP・後半敵HPは暫定または未確認。独自名称・コード・素材を維持。
-この版は再現専用開発ブランチ。公開URLはmain版を指す。検証用ZIPは展開後index.htmlを開く。PWA/永続保存の確実な試験は展開フォルダで python -m http.server 8000 を実行し、同一ブラウザで http://localhost:8000/ を開く。別URLのセーブは自動共有されないため、旧版の設定からJSONを出力・復元する。
+旧版はlegacy.htmlから起動します。検証用ZIPは展開後legacy.htmlを開く。PWA/永続保存の確実な試験は展開フォルダで python -m http.server 8000 を実行し、同一ブラウザで http://localhost:8000/ を開く。同じ版を別端末で使う場合はその版の設定からJSONを出力・復元する。

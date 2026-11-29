@@ -1,7 +1,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
-const source=fs.readFileSync(path.join(__dirname,'../index.html'),'utf8').match(/<script id="engine">([\s\S]*?)<\/script>/)[1];
+const source=fs.readFileSync(path.join(__dirname,'../legacy.html'),'utf8').match(/<script id="engine">([\s\S]*?)<\/script>/)[1];
 // Deterministic feasibility scenario, NOT a player-skill or typical pacing prediction.
 // Greedy per-slot build selection and perfect knowledge of the next arena outcome are optimistic.
 test('campaign and arena economy permit reaching beyond AREA100 in a deterministic scenario',()=>{

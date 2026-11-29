@@ -1,13 +1,13 @@
 {
   "id": "./",
-  "name": "SOUL RUSH - 魂の系譜",
+  "name": "SOUL RUSH CLASSIC",
   "short_name": "SOUL RUSH",
   "lang": "ja",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#eee9f5",
-  "theme_color": "#eee9f5",
+  "background_color": "#292a2b",
+  "theme_color": "#292a2b",
   "icons": [
     {
       "src": "icons/icon-192.png",

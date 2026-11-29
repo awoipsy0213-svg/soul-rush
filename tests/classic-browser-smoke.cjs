@@ -5,7 +5,7 @@ const profiles=fs.mkdtempSync(path.join(os.tmpdir(),'soul-rush-chrome-'));
 const execs=[process.env.CHROME_BIN,'google-chrome','google-chrome-stable','chromium','chromium-browser'].filter(Boolean);
 const chrome=execs.find(bin=>cp.spawnSync(bin,['--version'],{stdio:'ignore'}).status===0);
 if(!chrome)throw Error('Chrome/Chromium executable unavailable');
-const server=http.createServer((req,res)=>{try{const name=new URL(req.url,'http://127.0.0.1').pathname;const rel=name==='/'?'index.html':name==='/classic/'?'classic/index.html':name.slice(1);if(!/^(?:(?:classic\/)?index\.html|(?:classic\/)?sw\.js|(?:classic\/)?manifest\.webmanifest|icons\/[a-zA-Z0-9_.-]+|assets\/(?:CREDITS\.html|(?:art|icons|portraits|audio)\/[a-zA-Z0-9_.-]+))$/.test(rel)){res.statusCode=404;return res.end('not found')}const ext=path.extname(rel),mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.ogg':'audio/ogg'}[ext]||'application/octet-stream';const data=fs.readFileSync(path.join(root,rel));res.setHeader('Content-Type',mime);res.setHeader('Cache-Control','no-store');return res.end(data)}catch{res.statusCode=404;res.end('not found')}});
+const server=http.createServer((req,res)=>{try{const name=new URL(req.url,'http://127.0.0.1').pathname;const rel=name==='/'?'index.html':name==='/classic/'?'classic/index.html':name.slice(1);if(!/^(?:legacy\.html|(?:classic\/)?index\.html|(?:classic\/)?sw\.js|(?:classic\/)?manifest\.webmanifest|icons\/[a-zA-Z0-9_.-]+|assets\/(?:CREDITS\.html|(?:art|icons|portraits|audio)\/[a-zA-Z0-9_.-]+))$/.test(rel)){res.statusCode=404;return res.end('not found')}const ext=path.extname(rel),mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.ogg':'audio/ogg'}[ext]||'application/octet-stream';const data=fs.readFileSync(path.join(root,rel));res.setHeader('Content-Type',mime);res.setHeader('Cache-Control','no-store');return res.end(data)}catch{res.statusCode=404;res.end('not found')}});
 let proc,ws;
 async function until(fn,ms=10000){const end=Date.now()+ms;while(Date.now()<end){let r;try{r=await fn()}catch(e){}if(r)return r;await sleep(60)}throw Error('condition timed out')}
 (async()=>{
@@ -25,7 +25,9 @@ async function until(fn,ms=10000){const end=Date.now()+ms;while(Date.now()<end){
   const scene=async(name)=>until(()=>evaluate('document.getElementById("app")?.dataset.scene==='+JSON.stringify(name)));
   await send('Runtime.enable');await send('Page.enable');await send('Network.enable');
   await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
-  await send('Page.navigate',{url});
+  const productionUrl=new URL('../',url).href;
+  await send('Page.navigate',{url:productionUrl});
+  await until(()=>evaluate('location.pathname.endsWith("/classic/")&&typeof CLASSIC_DEMO!=="undefined"&&!CLASSIC_DEMO'));
   await until(()=>evaluate('document.getElementById("titleScreen")&&!document.getElementById("titleScreen").hidden'));
   await click('#enterBtn');await scene('terminal');
 
@@ -141,5 +143,27 @@ async function until(fn,ms=10000){const end=Date.now()+ms;while(Date.now()<end){
   await send('Page.reload');await until(()=>evaluate('document.getElementById("titleScreen")&&!document.getElementById("titleScreen").hidden'),15000);
   await click('#enterBtn');await scene('terminal');assert.equal(await evaluate('JSON.parse(localStorage.getItem(SAVE_KEY)).gems'),JSON.parse(saved).gems);
   await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
-  assert.equal(errors.length,0,errors.join('\n'));console.log('Classic browser smoke passed: four home viewports, weapon/rune grids, equip/upgrade, helmet, shop, gift, 24-second battle, six boss cases, isolated offline save.');
+  // Production PWA: preserve both editions across root routing and offline reloads.
+  await until(()=>evaluate('caches.keys().then(keys=>keys.some(k=>k.endsWith(":production-0.6.2")))'),15000);
+  const both=await evaluate('JSON.stringify(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))');
+  await send('Page.navigate',{url:productionUrl+'?mode=legacy'});
+  await until(()=>evaluate('location.pathname.endsWith("/legacy.html")&&typeof SAVE_KEY!=="undefined"&&SAVE_KEY==="soul_rush_prototype_v9"'));
+  await click('#enterBtn');await scene('terminal');
+  await evaluate('state.money=9876;save()');
+  const oldEdition=await evaluate('localStorage.getItem("soul_rush_prototype_v9")');
+  const other=await evaluate('localStorage.getItem("soul_rush_classic_v9")');
+  assert.equal(other,JSON.parse(both).find(([k])=>k==="soul_rush_classic_v9")[1]);
+  await send('Page.navigate',{url:productionUrl});
+  await until(()=>evaluate('location.pathname.endsWith("/classic/")&&document.getElementById("classicLegacyLink")?.textContent.includes("保存あり")'));
+  assert.equal(await evaluate('localStorage.getItem("soul_rush_prototype_v9")'),oldEdition);
+  assert.equal(await evaluate('localStorage.getItem("soul_rush_classic_v9")'),other);
+  await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
+  await send('Page.navigate',{url:productionUrl});
+  await until(()=>evaluate('location.pathname.endsWith("/classic/")&&document.getElementById("classicLegacyLink")?.textContent.includes("保存あり")'),15000);
+  await click('#classicLegacyLink');
+  await until(()=>evaluate('location.pathname.endsWith("/legacy.html")&&typeof SAVE_KEY!=="undefined"&&SAVE_KEY==="soul_rush_prototype_v9"'),15000);
+  assert.equal(await evaluate('localStorage.getItem("soul_rush_prototype_v9")'),oldEdition);
+  assert.equal(await evaluate('localStorage.getItem("soul_rush_classic_v9")'),other);
+  await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
+  assert.equal(errors.length,0,errors.join('\n'));console.log('Classic browser smoke passed: production root + offline legacy switching, four home viewports, weapon/rune grids, equip/upgrade, helmet, shop, gift, 24-second battle, six boss cases, isolated offline save.');
 })().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>{ws?.close();proc?.kill('SIGTERM');server.close();setTimeout(()=>{try{fs.rmSync(profiles,{recursive:true,force:true})}catch{}},250).unref()});

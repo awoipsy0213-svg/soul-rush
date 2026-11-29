@@ -1,5 +1,5 @@
 # マスター編集手順
-data/master/ にある10種類のJSONが編集元です。data/balance.json と index.html 内の BALANCE_MASTER は生成物です。
+data/master/ にある10種類のJSONが編集元です。data/balance.json と legacy.html 内の BALANCE_MASTER は生成物です。
 1. 必要なマスターのみ編集。
 2. node scripts/sync-balance.cjs
 3. node scripts/sync-balance.cjs --check

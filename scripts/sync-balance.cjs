@@ -21,7 +21,7 @@ if(presentation.traceTargets>24||!Number.isSafeInteger(presentation.traceTargets
 const kinds=new Set();
 for(const id of Object.keys(w)){const p=presentation.motions[id];if(!p||!['sweep','dash','slam','breath','thrust','spin','radiance'].includes(p.kind)||kinds.has(p.kind)||!/^#[0-9a-f]{6}$/i.test(p.color)||typeof p.label!=='string'||!p.label.trim())throw Error('Invalid motion profile '+id);positive(p.duration,id+'.duration');positive(p.tone,id+'.tone');kinds.add(p.kind)}
 for(const x of c.buildTemplates){if(x.monsters.some(k=>!w[k])||x.souls.some(k=>!r.souls[k]))throw Error('Unknown build master ID '+x.id)}
-const file=path.join(root,'index.html'),json=path.join(root,'data/balance.json'),marker=/\/\* BALANCE_MASTER_BEGIN \*\/\nconst BALANCE_MASTER=[^\n]+;\n\/\* BALANCE_MASTER_END \*\//,old=fs.readFileSync(file,'utf8');
+const file=path.join(root,'legacy.html'),json=path.join(root,'data/balance.json'),marker=/\/\* BALANCE_MASTER_BEGIN \*\/\nconst BALANCE_MASTER=[^\n]+;\n\/\* BALANCE_MASTER_END \*\//,old=fs.readFileSync(file,'utf8');
 if(!marker.test(old))throw Error('Missing balance master marker');
 const next=old.replace(marker,()=> '/* BALANCE_MASTER_BEGIN */\nconst BALANCE_MASTER='+JSON.stringify(data)+';\n/* BALANCE_MASTER_END */'),compiled=JSON.stringify(data,null,2)+'\n';
 if(process.argv.includes('--check')){if(next!==old||fs.readFileSync(json,'utf8')!==compiled)throw Error('Balance master out of sync; run node scripts/sync-balance.cjs')}

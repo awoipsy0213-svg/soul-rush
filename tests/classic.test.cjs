@@ -759,3 +759,5 @@ test('seven weapon windups track the next real attack clock and do not alter com
 test('windup state is presentation only and freezes during pause',()=>{
  const e=environment({},false,'?demo=29'),a=e.api;a.dispatch('enter');e.advance(1200);a.pauseBattle();const f=e.el('fighter'),b=a.battle(),old=JSON.stringify(b),style=JSON.stringify(f.style);e.advance(5000);assert.equal(JSON.stringify(b),old);assert.equal(JSON.stringify(f.style),style);assert.ok(Number(f.dataset.windup)>=0&&Number(f.dataset.windup)<=1);a.dispatch('fx-mode');a.updateBattle();assert.equal(f.dataset.windup,'0.000');assert.equal(f.style['--rig-arm'],'0.000deg');
 });
+
+test('production edition detects old save without importing or mutating it',()=>{for(let i=1;i<=9;i++){const s=makeFresh();delete s.edition;s.money=1234;const key='soul_rush_prototype_v'+i,e=environment({[key]:s}),a=e.api;assert.ok(e.el('classicLegacyLink').textContent.includes('保存あり'));assert.equal(a.state().money,0);assert.equal(e.storage.get(key),JSON.stringify(s));assert.equal(e.storage.has('soul_rush_classic_v9'),false);}const e=environment();assert.equal(e.el('classicLegacyLink').textContent,'旧版30秒')});
