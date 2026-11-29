@@ -39,7 +39,7 @@ async function until(fn,ms=10000){const end=Date.now()+ms;while(Date.now()<end){
   const screen=async(width,height)=>{await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600,screenWidth:width,screenHeight:height});await sleep(80)};
   const navVisible=async()=>assert.ok(await evaluate('(()=>{const n=document.getElementById("classicNav");const r=n.getBoundingClientRect();return !n.hidden&&r.height>=35&&r.bottom<=innerHeight+1})()'));
   for(const [w,h] of [[390,844],[375,667],[320,568],[1280,800]]){
-    await screen(w,h);await noOverflow('terminalScene');await navVisible();
+    await screen(w,h);await noOverflow('terminalScene');await navVisible();assert.ok(await evaluate('(()=>{const p=document.getElementById("classicHomeView"),q=classicHomePreview(state),a=document.getElementById("classicHomeEnemyPreview");return p.dataset.previewKind===q.kind&&a.querySelectorAll(".classic-preview-enemy").length===q.enemies.length&&p.style.getPropertyValue("--classic-region-farMask").includes("data:image/svg+xml")})()'));
     assert.equal(await evaluate('document.querySelectorAll("#heroSockets .socket").length'),5);
     assert.ok(await evaluate('(()=>{const a=document.querySelector(".hero-board").getBoundingClientRect();return [...document.querySelectorAll("#heroSockets .socket")].every(e=>{const r=e.getBoundingClientRect();return r.width>=18&&r.left>=a.left-1&&r.right<=a.right+1&&r.top>=a.top-1&&r.bottom<=a.bottom+1})})()'),'weapon sockets visible');
     assert.equal(await evaluate('document.getElementById("classicHomeView").dataset.region'),"forest");await screenshot('classic-home-'+w+'x'+h);{const before=await evaluate('JSON.stringify(state)'),saved=await evaluate('localStorage.getItem(SAVE_KEY)');await click('#areaJumpBtn');assert.ok(await evaluate('(()=>{const d=document.getElementById("areaDialog").getBoundingClientRect(),nodes=[...document.querySelectorAll(".classic-area-tile")];return d.width<=innerWidth&&d.height<=innerHeight&&nodes.length>0&&nodes.every(x=>x.getBoundingClientRect().width>=30&&x.getBoundingClientRect().height>=40)})()'));await screenshot('classic-area-picker-'+w+'x'+h);await click('[data-action="area-close"]');assert.equal(await evaluate('JSON.stringify(state)'),before);assert.equal(await evaluate('localStorage.getItem(SAVE_KEY)'),saved)}
@@ -98,7 +98,7 @@ async function until(fn,ms=10000){const end=Date.now()+ms;while(Date.now()<end){
   for(const n of [29,30,20,60,40,80]){
     await send('Page.navigate',{url:url+'?demo='+n});await until(()=>evaluate('location.search==='+JSON.stringify('?demo='+n)+'&&document.getElementById("app")?.dataset.scene==="title"&&typeof CLASSIC_DEMO!=="undefined"&&CLASSIC_DEMO'));await screen(390,844);
     assert.equal(await evaluate('document.getElementById("classicDemoPanel").hidden'),false);
-    await noOverflow('titleScreen');if(n===29)await screenshot('classic-demo-menu');assert.equal(await evaluate('document.querySelectorAll(".classic-demo-options button").length'),6);
+    await noOverflow('titleScreen');assert.equal(await evaluate('document.querySelectorAll("#titleArt [data-title-role]").length'),3);assert.ok(await evaluate('(()=>{const p=document.getElementById("titleArt").getBoundingClientRect();return [...document.querySelectorAll("#titleArt .classic-title-rider svg")].every(e=>e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0)&&p.height>0})()'));if(n===29)await screenshot('classic-demo-menu');assert.equal(await evaluate('document.querySelectorAll(".classic-demo-options button").length'),6);
     await click('#enterBtn');await scene('battle');await evaluate('cancelAnimationFrame(raf)');
     assert.equal(await evaluate('battle.stage.n'),n);assert.equal(await evaluate('battle.initialSeed'),123);
     assert.ok(await evaluate('document.querySelector(".rider-weapon")&&document.querySelector(".city-near")&&document.querySelector("#goalMarker svg")'));
@@ -144,7 +144,7 @@ async function until(fn,ms=10000){const end=Date.now()+ms;while(Date.now()<end){
   await click('#enterBtn');await scene('terminal');assert.equal(await evaluate('JSON.parse(localStorage.getItem(SAVE_KEY)).gems'),JSON.parse(saved).gems);
   await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
   // Production PWA: preserve both editions across root routing and offline reloads.
-  await until(()=>evaluate('caches.keys().then(keys=>keys.some(k=>k.endsWith(":production-0.6.4")))'),15000);
+  await until(()=>evaluate('caches.keys().then(keys=>keys.some(k=>k.endsWith(":production-0.6.5")))'),15000);
   const both=await evaluate('JSON.stringify(Object.keys(localStorage).sort().map(k=>[k,localStorage.getItem(k)]))');
   await send('Page.navigate',{url:productionUrl+'?mode=legacy'});
   await until(()=>evaluate('location.pathname.endsWith("/legacy.html")&&typeof SAVE_KEY!=="undefined"&&SAVE_KEY==="soul_rush_prototype_v9"'));
