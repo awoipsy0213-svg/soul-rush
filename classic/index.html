@@ -1039,6 +1039,43 @@ button{border-radius:4px;background:#404144;color:#f0eee4;border:1px solid #6e6e
 #app #giftDialog .classic-gift-live-value b{font-size:12px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 #app #giftDialog .classic-gift-live[data-fx="low"] .classic-gift-burst{display:none}
 @media(prefers-reduced-motion:reduce){#app #giftDialog .classic-gift-actor,#app #giftDialog .classic-gift-actor .rider-arm,#app #giftDialog #giftTarget{transform:none!important;filter:none!important}#app #giftDialog .classic-gift-burst{display:none!important}}
+
+/* 0.8.5: bounded gift layout and committed supply opening. */
+#app #giftDialog .classic-gift-live{width:100%;max-width:100%;min-width:0}
+#app #giftDialog .classic-gift-stage{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;overflow:hidden}
+#app #giftDialog .classic-gift-stage>div,#app #giftDialog .classic-gift-live-value>span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#app #giftDialog .classic-gift-actor{width:100%;max-width:100px}
+#app #giftDialog .classic-gift-actor svg,#app #giftDialog .classic-gift-target svg{display:block;width:100%;max-width:100%;height:auto}
+#app #giftDialog .classic-gift-target{width:100%;min-width:0;max-width:100px}
+#app #giftDialog .classic-gift-track{width:100%;min-width:0;max-width:100%}
+#app #giftDialog .classic-gift-track i{min-width:0}
+#app #giftDialog .classic-gift-live-value svg{display:block;flex:0 0 22px;max-width:22px}
+#app #giftDialog .classic-gift-live-value>span{flex:1}
+#app #giftDialog .classic-gift-live-value small{overflow-wrap:anywhere}
+#app #shopDialog .classic-shop-open-header{display:grid;grid-template-columns:minmax(0,76px) minmax(0,1fr);gap:6px;align-items:center;min-width:0}
+#app #shopDialog .classic-shop-open-art{position:relative;width:100%;max-width:76px;min-width:0}
+#app #shopDialog .classic-shop-open-art>svg{display:block;width:100%;height:auto}
+#app #shopDialog .classic-shop-open-item{position:absolute;left:50%;top:37%;width:32px;height:32px;transform:translate(-50%,-50%)}
+#app #shopDialog .classic-shop-open-item svg{display:block;width:100%;height:100%}
+#app #shopDialog .classic-shop-open-copy{display:grid;gap:3px;min-width:0;overflow-wrap:anywhere}
+#app #shopDialog .classic-shop-open-copy>strong{color:#f4df8b;font-size:13px}
+#app #shopDialog .classic-shop-open-copy>small{font-size:10px;color:#dcd2b4;font-variant-numeric:tabular-nums}
+#app #shopDialog .classic-shop-rarities{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin:5px 0}
+#app #shopDialog .classic-shop-rarities>span{min-width:0;background:#272b26;border:1px solid #716f62;border-radius:2px;font-size:10px;padding:3px 2px;text-align:center;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#app #shopDialog [data-rarity="R"]{border-color:#88a18b}
+#app #shopDialog [data-rarity="SR"]{border-color:#9ebfd7}
+#app #shopDialog [data-rarity="UR"]{border-color:#e4c460}
+#app #shopDialog .classic-receipt-rarity{font-weight:900}
+#app #shopDialog [data-rarity="UR"] .classic-receipt-rarity,#app #shopDialog .classic-shop-rarities [data-rarity="UR"]{color:#f8d778}
+#app #shopDialog [data-rarity="SR"] .classic-receipt-rarity,#app #shopDialog .classic-shop-rarities [data-rarity="SR"]{color:#bedff5}
+#app #shopDialog .classic-receipt-panel[data-receipt-motion="1"] .classic-shop-open-art .classic-chest-lid{animation:classic-chest-open .48s ease-out both;transform-origin:50% 38%}
+#app #shopDialog .classic-receipt-panel[data-receipt-motion="1"] .classic-shop-open-art .classic-chest-light{animation:classic-chest-light .52s ease-out both;transform-origin:50% 42%}
+#app #shopDialog .classic-receipt-panel[data-receipt-motion="1"] .classic-shop-open-item{animation:classic-supply-item-v85 .48s ease-out both}
+#app #shopDialog .classic-shop-open-art[data-highest="UR"] .classic-shop-open-item{filter:drop-shadow(0 0 3px #efd57c)}
+#app #shopDialog .classic-shop-open-art[data-highest="SR"] .classic-shop-open-item{filter:drop-shadow(0 0 3px #addbf1)}
+@keyframes classic-supply-item-v85{0%{opacity:0;transform:translate(-50%,0) scale(.7)}35%{opacity:1;transform:translate(-50%,-60%) scale(1.05)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@media(max-width:360px){#app #shopDialog .classic-shop-open-header{grid-template-columns:minmax(0,60px) minmax(0,1fr)}#app #giftDialog .classic-gift-live-value{padding:3px 2px;gap:2px}#app #giftDialog .classic-gift-live-value svg{flex-basis:18px;max-width:18px;height:18px}}
+@media(prefers-reduced-motion:reduce){#app #shopDialog .classic-shop-open-art *,#app #shopDialog .classic-shop-open-item{animation:none!important}}
 </style></head><body>
 
 <div id="app" class="app" data-scene="title">
@@ -1049,7 +1086,7 @@ button{border-radius:4px;background:#404144;color:#f0eee4;border:1px solid #6e6e
 </header>
 <div id="saveWarning" class="save-warning" hidden></div><div id="demoBanner" class="classic-demo-banner" hidden>DEMO · NO SAVE</div>
 <section id="titleScreen" class="screen title-screen" aria-label="タイトル">
-  <div class="eyebrow">24 SECOND · WEAPON BUILD RPG</div><div class="title-logo">SOUL<br>RUSH <span class="classic-word">CLASSIC</span></div><div class="subtitle">本番版 · 非公式参考再構築</div><div id="titleArt" class="title-art"></div><button class="primary" id="enterBtn" data-action="enter">冒険開始</button><div id="classicDemoPanel" class="classic-demo-panel" hidden><p>DEMO · 育成済み装備で実演。通常のセーブには影響しません。</p><div class="classic-demo-options"><button data-action="demo-select" data-id="29">AREA 29<br><small>高速攻撃</small></button><button data-action="demo-select" data-id="30">AREA 30<br><small>大型ボス</small></button><button data-action="demo-select" data-id="20">AREA 20<br><small>310体</small></button><button data-action="demo-select" data-id="60">AREA 60<br><small>障壁</small></button><button data-action="demo-select" data-id="40">AREA 40<br><small>一撃撃破</small></button><button data-action="demo-select" data-id="80">AREA 80<br><small>6秒決戦</small></button></div><button data-action="demo-preview" class="ghost">装備を確認する</button><a href="./">通常版に戻る</a></div><div class="version">VERSION CLASSIC 0.8.4 · <a id="classicLegacyLink" href="../legacy.html">旧版30秒</a></div><button class="ghost" data-action="settings" style="width:auto;min-height:32px;font-size:11px">設定・セーブ</button>
+  <div class="eyebrow">24 SECOND · WEAPON BUILD RPG</div><div class="title-logo">SOUL<br>RUSH <span class="classic-word">CLASSIC</span></div><div class="subtitle">本番版 · 非公式参考再構築</div><div id="titleArt" class="title-art"></div><button class="primary" id="enterBtn" data-action="enter">冒険開始</button><div id="classicDemoPanel" class="classic-demo-panel" hidden><p>DEMO · 育成済み装備で実演。通常のセーブには影響しません。</p><div class="classic-demo-options"><button data-action="demo-select" data-id="29">AREA 29<br><small>高速攻撃</small></button><button data-action="demo-select" data-id="30">AREA 30<br><small>大型ボス</small></button><button data-action="demo-select" data-id="20">AREA 20<br><small>310体</small></button><button data-action="demo-select" data-id="60">AREA 60<br><small>障壁</small></button><button data-action="demo-select" data-id="40">AREA 40<br><small>一撃撃破</small></button><button data-action="demo-select" data-id="80">AREA 80<br><small>6秒決戦</small></button></div><button data-action="demo-preview" class="ghost">装備を確認する</button><a href="./">通常版に戻る</a></div><div class="version">VERSION CLASSIC 0.8.5 · <a id="classicLegacyLink" href="../legacy.html">旧版30秒</a></div><button class="ghost" data-action="settings" style="width:auto;min-height:32px;font-size:11px">設定・セーブ</button>
 </section>
 <section id="terminalScene" class="screen home-screen" hidden aria-label="ビルド">
   <div class="stage-panel panel"><button id="prevStage" data-action="stage-prev" aria-label="前のステージ">‹</button><div class="stage-center"><select id="stageSelect" class="stage-select" aria-label="通常ステージ選択"></select><div class="stage-meta" id="stageMeta"></div><small id="stageAdvice" class="stage-advice"></small></div><button id="nextStage" data-action="stage-next" aria-label="次のステージ">›</button></div>
@@ -1078,7 +1115,7 @@ button{border-radius:4px;background:#404144;color:#f0eee4;border:1px solid #6e6e
 </section>
 <nav class="classic-nav" id="classicNav" aria-label="メインメニュー" hidden><button id="navGearButton" data-action="characters" aria-label="装備"><span id="navGear"></span><small>GEAR</small><b class="classic-new-dot" id="classicGearNew" hidden>N</b></button><button data-action="gift-open" aria-label="報酬"><span id="navGift"></span><small>GIFT</small><b class="classic-new-dot" id="classicGiftReady" hidden>N</b></button><button class="classic-play" data-action="start" aria-label="戦闘開始"><span id="navPlay"></span><small>START</small></button><button data-action="classic-helmet" aria-label="ヘルメット"><span id="navHelmet"></span><small>HELMET</small></button><button data-action="shop-open" aria-label="ショップ"><span id="navShop"></span><small>SHOP</small></button></nav><div id="toast" class="toast" hidden role="status"></div>
 <dialog id="pauseDialog"><h2>ポーズ</h2><p>戦闘時間を停止しています。</p><div class="setting-row"><b>攻撃範囲・実命中表示</b><button id="battleRangeToggle" data-action="battle-range-toggle" aria-pressed="false">OFF</button></div><p class="muted" style="font-size:10px">緑線：接敵距離、紫帯：通常射程、菱形：直近の実命中（無効は紫）。軽量演出では射程のみ。</p><div class="dialog-actions"><button class="primary" data-action="resume">再開する</button><button data-action="pause-settings">設定</button><button class="danger" data-action="abort">中止して報酬を受け取る</button></div></dialog>
-<dialog id="settingsDialog"><h2>設定</h2><div class="setting-row"><b>効果音</b><button id="soundToggle" data-action="sound">ON</button></div><div class="setting-row"><b>BGM</b><button id="musicToggle" data-action="music">ON</button></div><div class="classic-audio-mix"><div class="classic-volume-row"><span>効果音 音量</span><button id="soundVolumeDown" data-action="audio-volume" data-id="sound-down" aria-label="効果音 音量を下げる">−</button><output id="soundVolumeText" aria-live="polite">100%</output><button id="soundVolumeUp" data-action="audio-volume" data-id="sound-up" aria-label="効果音 音量を上げる">＋</button></div><div class="classic-volume-row"><span>BGM 音量</span><button id="musicVolumeDown" data-action="audio-volume" data-id="music-down" aria-label="BGM 音量を下げる">−</button><output id="musicVolumeText" aria-live="polite">100%</output><button id="musicVolumeUp" data-action="audio-volume" data-id="music-up" aria-label="BGM 音量を上げる">＋</button></div></div><p class="muted" style="font-size:10px;margin:3px 0">音量は従来設定を100%とする相対値。ボス専用BGMは独自合成、通常戦・ホームはCC0楽曲。軽量演出でも音声は個別設定に従います。</p><div class="setting-row"><b>戦闘演出</b><button id="fxToggle" data-action="fx-mode">標準</button></div><div id="saveSettings"><p id="saveStatus"></p><div class="dialog-split"><button data-action="export">セーブ出力</button><button data-action="import">セーブ復元</button></div><p>CLASSIC専用のセーブです。旧版のセーブは別領域に保持されます。旧版の続きはタイトルから「旧版30秒」を開いてください。</p><button class="ghost" data-action="title">タイトルに戻る</button><p><a href="../assets/CREDITS.html" target="_blank" rel="noopener">素材クレジット</a> · vCLASSIC 0.8.4 · 原作参考再構築</p></div><div class="dialog-actions"><button class="primary" data-action="close-settings">閉じる</button></div></dialog>
+<dialog id="settingsDialog"><h2>設定</h2><div class="setting-row"><b>効果音</b><button id="soundToggle" data-action="sound">ON</button></div><div class="setting-row"><b>BGM</b><button id="musicToggle" data-action="music">ON</button></div><div class="classic-audio-mix"><div class="classic-volume-row"><span>効果音 音量</span><button id="soundVolumeDown" data-action="audio-volume" data-id="sound-down" aria-label="効果音 音量を下げる">−</button><output id="soundVolumeText" aria-live="polite">100%</output><button id="soundVolumeUp" data-action="audio-volume" data-id="sound-up" aria-label="効果音 音量を上げる">＋</button></div><div class="classic-volume-row"><span>BGM 音量</span><button id="musicVolumeDown" data-action="audio-volume" data-id="music-down" aria-label="BGM 音量を下げる">−</button><output id="musicVolumeText" aria-live="polite">100%</output><button id="musicVolumeUp" data-action="audio-volume" data-id="music-up" aria-label="BGM 音量を上げる">＋</button></div></div><p class="muted" style="font-size:10px;margin:3px 0">音量は従来設定を100%とする相対値。ボス専用BGMは独自合成、通常戦・ホームはCC0楽曲。軽量演出でも音声は個別設定に従います。</p><div class="setting-row"><b>戦闘演出</b><button id="fxToggle" data-action="fx-mode">標準</button></div><div id="saveSettings"><p id="saveStatus"></p><div class="dialog-split"><button data-action="export">セーブ出力</button><button data-action="import">セーブ復元</button></div><p>CLASSIC専用のセーブです。旧版のセーブは別領域に保持されます。旧版の続きはタイトルから「旧版30秒」を開いてください。</p><button class="ghost" data-action="title">タイトルに戻る</button><p><a href="../assets/CREDITS.html" target="_blank" rel="noopener">素材クレジット</a> · vCLASSIC 0.8.5 · 原作参考再構築</p></div><div class="dialog-actions"><button class="primary" data-action="close-settings">閉じる</button></div></dialog>
 <dialog id="backupDialog"><h2 id="backupTitle">セーブ出力</h2><p id="backupHint"></p><textarea id="backupText" class="backup-text" aria-label="セーブJSON"></textarea><input id="backupFile" type="file" accept=".json,application/json" hidden><p id="backupError" role="alert"></p><div id="backupActions" class="dialog-actions"></div></dialog>
 <dialog id="arenaDialog"><h2>ARENA · 連勝戦</h2><div id="arenaContent"></div><div id="arenaActions" class="dialog-actions"></div></dialog><dialog id="giftDialog"><h2>GIFT · 贈り物</h2><div id="giftContent"></div><div id="giftActions" class="dialog-actions"></div></dialog><dialog id="ornamentDialog"><h2>HELMET · ヘルメット</h2><div id="ornamentContent"></div><div class="dialog-actions"><button data-action="ornament-close">閉じる</button></div></dialog><dialog id="areaDialog"><h2>AREA選択</h2><p id="areaRange"></p><label for="areaInput">移動先の番号</label><input type="number" inputmode="numeric" id="areaInput" min="1" step="1" aria-label="移動先のAREA番号"><p id="areaError" role="alert"></p><div id="classicAreaPicker" class="classic-area-picker"></div><div class="dialog-actions"><button id="classicAreaGo" class="primary" data-action="area-go">移動</button><button data-action="area-latest">最新AREAへ</button><button data-action="farm-open" data-id="area">周回候補</button><button data-action="area-close">閉じる</button></div></dialog><dialog id="shopDialog"><h2>SHOP · 物資</h2><div id="shopContent"></div><div class="dialog-actions"><button data-action="shop-close">閉じる</button></div></dialog><dialog id="workshopDialog"><h2>ルーン工房</h2><p class="muted">余った重複素材を欠片に変換し、必要なルーンを入手・補充できます。</p><label for="workshopSoul">対象のルーン</label><select id="workshopSoul" aria-label="工房の対象ルーン"></select><div id="workshopContent"></div><div class="dialog-actions"><button class="primary" data-action="workshop-close">閉じる</button></div></dialog><dialog id="infoDialog"><h2 id="infoTitle"></h2><div id="infoContent"></div><div class="dialog-actions"><button class="primary" data-action="close-info">閉じる</button></div></dialog>
 </div>
@@ -3127,9 +3164,12 @@ function classicRewardGroups(items){
  const groups=new Map();for(const x of items||[]){if((x.kind!=='soul'&&x.kind!=='character')||!(x.kind==='soul'?sdef(x.id):mdef(x.id)))continue;const key=x.kind+':'+x.id,g=groups.get(key)||{kind:x.kind,id:x.id,count:0,newCount:0,duplicates:0};g.count++;if(x.new)g.newCount++;else g.duplicates++;groups.set(key,g)}
  return [...groups.values()].sort((a,b)=>a.kind.localeCompare(b.kind)||b.count-a.count||a.id.localeCompare(b.id));
 }
-function classicRewardReceipt(items){
+function classicReceiptRarity(g){return g.kind==='soul'?SOUL_META[g.id]?.[0]||'N':'weapon'}
+function classicRewardReceipt(items,showRarity=false){
  const groups=classicRewardGroups(items);if(!groups.length)return '';
- return '<div class="classic-receipt"><div class="classic-receipt-head">獲得内訳 · '+num(items.length)+'個 / '+groups.length+'種類</div><div class="classic-receipt-grid">'+groups.map(g=>'<div class="classic-receipt-item" data-receipt-kind="'+g.kind+'" data-receipt-id="'+g.id+'" data-count="'+g.count+'" data-new-count="'+g.newCount+'" data-duplicate-count="'+g.duplicates+'">'+(g.kind==='soul'?soulIcon(g.id):weaponArt(g.id))+'<strong>'+(g.kind==='soul'?sdef(g.id).name:mdef(g.id).name)+'</strong><b>×'+num(g.count)+'</b><small>'+(g.newCount?'<span class="classic-receipt-new">NEW '+g.newCount+'</span> ':'')+(g.duplicates?'<span class="classic-receipt-duplicate">素材 +'+num(g.duplicates)+'</span>':'')+'</small></div>').join('')+'</div></div>';
+ if(showRarity){const rank={UR:4,SR:3,R:2,N:1,weapon:0};groups.sort((a,b)=>rank[classicReceiptRarity(b)]-rank[classicReceiptRarity(a)]||b.newCount-a.newCount||b.count-a.count||a.id.localeCompare(b.id))}
+
+ return '<div class="classic-receipt"><div class="classic-receipt-head">獲得内訳 · '+num(items.length)+'個 / '+groups.length+'種類</div><div class="classic-receipt-grid">'+groups.map(g=>'<div class="classic-receipt-item" data-receipt-kind="'+g.kind+'" data-receipt-id="'+g.id+'" data-count="'+g.count+'" data-new-count="'+g.newCount+'" data-duplicate-count="'+g.duplicates+'"'+(showRarity?' data-rarity="'+classicReceiptRarity(g)+'"':'')+'>'+(g.kind==='soul'?soulIcon(g.id):weaponArt(g.id))+'<strong>'+(g.kind==='soul'?sdef(g.id).name:mdef(g.id).name)+'</strong><b>×'+num(g.count)+'</b><small>'+(showRarity&&g.kind==='soul'?'<span class="classic-receipt-rarity">'+classicReceiptRarity(g)+'</span> ':'')+(g.newCount?'<span class="classic-receipt-new">NEW '+g.newCount+'</span> ':'')+(g.duplicates?'<span class="classic-receipt-duplicate">素材 +'+num(g.duplicates)+'</span>':'')+'</small></div>').join('')+'</div></div>';
 }
 function classicArenaStakes(s){
  if(!s.arena)return null;
@@ -3275,7 +3315,7 @@ function classicGiftFrame(r,t,index=0,enabled=true){
  return {index:j,time,kills,hp,done,cleared,phase,variant:kills%4,delta:kills-old.kills,recentKills:live?recent.kills:0,freshKill:kills>old.kills&&!!recent&&recent.kills>0&&recent.age<.22,arm:rig.swing*stroke.arm,shift:5*stroke.reach,intensity,reward:giftRunReward(r.area,kills)};
 }
 function classicGiftTrack(kills,live=false){
- return '<div class="classic-gift-track" role="img" aria-label="'+kills+' / '+GIFT_COUNT+'体撃破">'+Array.from({length:GIFT_COUNT},(_,i)=>'<i'+(live?' id="giftMark-'+i+'"':'')+' data-complete="'+Number(i<kills)+'" data-step="'+((i+1)%BALANCE_MASTER.gift.runGemsEvery===0?'gem':(i+1)%BALANCE_MASTER.gift.runSoulsEvery===0?'rune':'normal')+'" aria-hidden="true"></i>').join('')+'</div>';
+ return '<div class="classic-gift-track"'+(live?' id="giftLiveTrack"':'')+' role="img" aria-label="'+kills+' / '+GIFT_COUNT+'体撃破">'+Array.from({length:GIFT_COUNT},(_,i)=>'<i'+(live?' id="giftMark-'+i+'"':'')+' data-complete="'+Number(i<kills)+'" data-step="'+((i+1)%BALANCE_MASTER.gift.runGemsEvery===0?'gem':(i+1)%BALANCE_MASTER.gift.runSoulsEvery===0?'rune':'normal')+'" aria-hidden="true"></i>').join('')+'</div>';
 }
 function classicGiftLiveHtml(r,fx='normal'){
  const cell=(key,icon,label)=>'<div class="classic-gift-live-value">'+icon+'<span><small>'+label+'</small><b id="giftReward'+key+'">0</b></span></div>';
@@ -3290,7 +3330,7 @@ function classicPaintGiftFrame(q){
  if(live.dataset.pose!==pose){live.dataset.pose=pose;actor.style.setProperty('--gift-arm',q.arm.toFixed(3)+'deg');actor.style.setProperty('--gift-shift',q.shift.toFixed(3)+'px');target.style.setProperty('--gift-hit',q.intensity.toFixed(3));burst.style.setProperty('--gift-hit',q.intensity.toFixed(3))}
  writeText('giftClock',Math.max(0,GIFT_LIMIT-q.time).toFixed(2)+'秒');writeText('giftKills',q.kills+' / '+GIFT_COUNT+'体');writeText('giftTargetLabel',q.cleared?'ALL CLEAR':'GIFT '+(q.kills+1)+' / '+GIFT_COUNT);
  writeText('giftBurst',q.recentKills?'＋'+q.recentKills+' 撃破':'');writeWidth('giftHp',q.hp*100+'%');writeWidth('giftBar',q.kills/GIFT_COUNT*100+'%');
- if(live.dataset.kills!==String(q.kills)){live.dataset.kills=String(q.kills);for(let i=0;i<GIFT_COUNT;i++)classicGaugeDataset($('giftMark-'+i),'complete',i<q.kills?'1':'0');$('giftMark-0').parentNode?.setAttribute?.('aria-label',q.kills+' / '+GIFT_COUNT+'体撃破');writeText('giftRewardGold',num(q.reward.ether));writeText('giftRewardGems',num(q.reward.gems));writeText('giftRewardRunes',num(q.reward.souls))}
+ if(live.dataset.kills!==String(q.kills)){live.dataset.kills=String(q.kills);for(let i=0;i<GIFT_COUNT;i++)classicGaugeDataset($('giftMark-'+i),'complete',i<q.kills?'1':'0');$('giftLiveTrack').setAttribute('aria-label',q.kills+' / '+GIFT_COUNT+'体撃破');writeText('giftRewardGold',num(q.reward.ether));writeText('giftRewardGems',num(q.reward.gems));writeText('giftRewardRunes',num(q.reward.souls))}
 }
 function handleGiftRun(){
  if(!$('giftDialog').open)return;const r=arenaTransaction(startGiftRun);if(!r)return;
@@ -3360,13 +3400,29 @@ function classicGiftBadge(q,kind,blocked=false){
  return '<span class="classic-economy-state" data-gift-state="'+phase+'">'+(blocked?'保存保護':phase==='pending'?'未受取':phase==='ready'?'受取・挑戦可能':'更新待ち')+'</span>';
 }
 function classicEconomyWallet(s){return '<div class="classic-economy-wallet">'+gemIcon()+'<span>所持赤宝石</span><b>'+num(s.gems)+'</b></div>'}
+
+function classicShopReceiptModel(r){
+ const groups=classicRewardGroups(r.items),rarities={N:0,R:0,SR:0,UR:0},counts={newCount:0,duplicates:0,types:groups.length};
+ for(const g of groups){counts.newCount+=g.newCount;counts.duplicates+=g.duplicates;if(g.kind==='soul')rarities[classicReceiptRarity(g)]+=g.count}
+ const highest=rarities.UR?'UR':rarities.SR?'SR':rarities.R?'R':rarities.N?'N':'none';
+ return {kind:r.kind,quantity:r.quantity,price:r.price,rarities,highest,...counts,spent:r.price,gemsBefore:r.gemsBefore??null,gemsAfter:r.gemsAfter??null,goldAdded:r.kind==='ether'?(r.goldAdded??r.quantity):0};
+}
+function classicShopReceiptHtml(r){
+ if(!r)return '';
+ const q=classicShopReceiptModel(r),kind=q.kind,icon=kind==='ether'?etherIcon():kind==='character'?weaponArt('moss'):soulIcon('might'),label=kind==='ether'?'GOLD':kind==='character'?'WEAPON':'RUNE';
+ const head='<div class="classic-shop-open-art" data-kind="'+kind+'" data-highest="'+q.highest+'" aria-hidden="true">'+classicOpenedChestArt()+'<span class="classic-shop-open-item">'+icon+'</span></div>';
+ const tiers=kind==='soul'?'<div class="classic-shop-rarities">'+['N','R','SR','UR'].map(k=>'<span data-rarity="'+k+'" data-rarity-count="'+q.rarities[k]+'">'+k+' <b>'+num(q.rarities[k])+'</b></span>').join('')+'</div>':'';
+ const totals=kind==='ether'?'<small>実際の増加 '+num(q.goldAdded)+' G</small>':'<small>NEW '+num(q.newCount)+' · 素材 '+num(q.duplicates)+' · '+q.types+'種類</small>';
+ return '<div class="arena-summary classic-shop-receipt" data-purchase-id="'+r.id+'"><div class="classic-shop-open-header">'+head+'<div class="classic-shop-open-copy"><small>SUPPLY · '+label+'</small><strong>購入完了 · '+num(q.quantity)+(kind==='ether'?' G':'個')+'</strong>'+totals+'<small>使用 '+num(q.price)+'赤宝石</small>'+(q.gemsAfter!==null?'<small>残高 '+num(q.gemsBefore)+' → '+num(q.gemsAfter)+'</small>':'')+'</div></div>'+tiers+classicRewardReceipt(r.items,true)+'</div>';
+}
+
 function renderShop(notice=''){
  const titles={soul:'RUNE · ルーン物資',character:'WEAPON · 武器物資',ether:'GOLD · ゴールド物資'};
- const receipt=shopReceipt?'<div class="arena-summary classic-shop-receipt"><strong>購入完了 · '+num(shopReceipt.quantity)+(shopReceipt.kind==='ether'?' G':'個')+'</strong><p>使用 '+num(shopReceipt.price)+'赤宝石</p>'+classicRewardReceipt(shopReceipt.items)+'</div>':'';
+ const receipt=classicShopReceiptHtml(shopReceipt);
  $('shopContent').innerHTML=classicEconomyBanner('shop','SUPPLY','最高到達 AREA '+num(state.unlocked))+classicEconomyWallet(state)+'<p>全9種類。実際の課金はありません。ゴールド量は最高到達AREAに連動します。</p>'+classicReceiptPanel(shopReceipt,receipt)+Object.entries(titles).map(([kind,title])=>'<section class="supply-group"><h3>'+title+'</h3><div class="classic-supply-grid">'+SUPPLY_PACKS.filter(p=>p.kind===kind).map(p=>classicSupplyCard(state,p,protectSave)).join('')+'</div></section>').join('')+'<button class="ghost shop-machine" data-action="shop-machine" aria-label="物資端末">物資端末 '+(state.secretTaps>=SECRET_TAPS?'◆':'◇')+'</button>'+(ornamentOwned(state,'secret')?'<button class="ghost" data-action="shop-helmet">隠しヘルメットを確認</button>':'')+(notice?'<p>'+notice+'</p>':'');
 }
 function openShop(){shopReceipt=null;renderShop();openDialog('shopDialog')}
-function handleSupply(id){if(!$('shopDialog').open)return;const p=SUPPLY_PACKS.find(x=>x.id===id);if(!p||state.gems<p.price||!confirm(num(p.price)+'赤宝石を使用し、'+num(supplyQuantity(state,p))+(p.kind==='ether'?' G':'個')+'を購入しますか？'))return;const r=arenaTransaction(s=>buySupply(s,id));if(!r)return;shopReceipt=r;playSound('reward');renderShop();if(scene==='terminal')renderHome();else if(scene==='characters')renderCharacters()}
+function handleSupply(id){if(!$('shopDialog').open)return;const p=SUPPLY_PACKS.find(x=>x.id===id);if(!p||state.gems<p.price||!confirm(num(p.price)+'赤宝石を使用し、'+num(supplyQuantity(state,p))+(p.kind==='ether'?' G':'個')+'を購入しますか？'))return;const beforeGold=state.money,beforeGems=state.gems,r=arenaTransaction(s=>buySupply(s,id));if(!r)return;shopReceipt={...r,gemsBefore:beforeGems,gemsAfter:state.gems,goldAdded:Math.max(0,state.money-beforeGold)};playSound('reward');renderShop();if(scene==='terminal')renderHome();else if(scene==='characters')renderCharacters()}
 function handleMonsterPack(){handleSupply('monster10')}
 const CLASSIC_FARM_MAX=24;
 function classicFarmCandidates(s){

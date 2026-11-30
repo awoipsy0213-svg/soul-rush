@@ -24,21 +24,22 @@ jobs:
           RECORD_DEMO: '1'
           DEMO_DIR: classic-demo-recording
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: always()
         with:
-          name: soul-rush-classic-v084-ui-screenshots
+          if-no-files-found: ignore
+          name: soul-rush-classic-v085-ui-screenshots
           path: |
             ui-screenshots/
             classic-ui-screenshots/
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: classic-v084-real-play-demo
+          name: classic-v085-real-play-demo
           path: classic-demo-recording/
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: soul-rush-classic-v084-playable
+          name: soul-rush-classic-v085-playable
           path: |
             index.html
             legacy.html
