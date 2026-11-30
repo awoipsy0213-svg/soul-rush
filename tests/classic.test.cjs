@@ -1314,8 +1314,8 @@ test('rider joints are bounded and deterministic over seven weapons and combat c
  const a=environment().api,eng=run('({fresh,grantCharacter,MONSTERS,createBattle,advanceBattle,movementAt})');let count=0,attacks=0,windups=0;
  for(const w of eng.MONSTERS){const s=eng.fresh();if(!s.monsters[w.id])eng.grantCharacter(s,w.id);s.active=w.id;const b=eng.createBattle(s,1,'main',{seed:123});
   for(let k=0;k<=480;k++){eng.advanceBattle(b,k/20);const before=JSON.stringify(b),m=eng.movementAt(b),q=a.classicRiderMotion(b,m),p=a.classicRiderJoints(w.id,q),low=a.classicRiderJoints(w.id,q,false);
-   assert.equal(JSON.stringify(p),JSON.stringify(a.classicRiderJoints(w.id,q)));assert.ok(p.elbow>=-35&&p.elbow<=32&&Math.abs(p.wrist)<=30&&Math.abs(p.head)<=12&&Math.abs(p.backArm)<=26);assert.ok(Object.values(p).every(Number.isFinite));assert.deepEqual(low,{elbow:0,wrist:0,head:0,backArm:0});
-   if(q.phase==='attack')attacks++;if(q.phase==='windup')windups++;if(b.done)assert.deepEqual(p,low);assert.equal(JSON.stringify(b),before);count++;
+   assert.equal(JSON.stringify(p),JSON.stringify(a.classicRiderJoints(w.id,q)));assert.ok(p.elbow>=-35&&p.elbow<=32&&Math.abs(p.wrist)<=30&&Math.abs(p.head)<=12&&Math.abs(p.backArm)<=26);assert.ok(Object.values(p).every(Number.isFinite));assert.deepEqual({...low},{elbow:0,wrist:0,head:0,backArm:0});
+   if(q.phase==='attack')attacks++;if(q.phase==='windup')windups++;if(b.done)assert.deepEqual({...p},{...low});assert.equal(JSON.stringify(b),before);count++;
   }
  }assert.equal(count,3367);assert.ok(attacks>0);assert.ok(windups>0);
 });
@@ -1334,7 +1334,7 @@ test('enemy detail pose is bounded read-only and expires by actual combat age',(
   const t=1+age,q=a.classicEnemyDetailPose(role,i,t,reaction,age),low=a.classicEnemyDetailPose(role,i,t,reaction,age,false);
   assert.ok(Object.values(q).every(Number.isFinite));assert.ok(q.blink>=.13-1e-9&&q.blink<=1&&Math.abs(q.tilt)<=6&&q.breakApart>=0&&q.breakApart<=1&&q.spread>=0&&q.spread<=12);
   if(reaction!=='defeat'){assert.equal(q.breakApart,0);assert.equal(q.spread,0)}if(reaction==='hit'&&age>=.18)assert.equal(q.tilt,0);
-  assert.deepEqual(low,{blink:1,tilt:0,breakApart:0,spread:0});assert.equal(JSON.stringify(q),JSON.stringify(a.classicEnemyDetailPose(role,i,t,reaction,age)));count++;
+  assert.deepEqual({...low},{blink:1,tilt:0,breakApart:0,spread:0});assert.equal(JSON.stringify(q),JSON.stringify(a.classicEnemyDetailPose(role,i,t,reaction,age)));count++;
  }assert.equal(count,1134);assert.ok(a.classicEnemyDetailPose('normal',0,2.735,'idle',Infinity).blink<.2);
 });
 test('enemy new layers use real hit records and freeze on pause without save mutation',()=>{
