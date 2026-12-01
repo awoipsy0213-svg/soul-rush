@@ -877,10 +877,10 @@ test('battle HUD loot feedback freezes during pause and resets on retry',()=>{
 
 test('regional detail art is unique, deterministic and aligned with repeat tiles',()=>{
  const a=environment().api,regions=run('REGIONS.map(x=>x.id)'),layers=regions.map(a.classicRegionDetails);
- for(const key of ['farArt','nearArt','roadArt'])assert.equal(new Set(layers.map(x=>x[key])).size,8);
+ for(const key of ['skyArt','farArt','nearArt','roadArt'])assert.equal(new Set(layers.map(x=>x[key])).size,8);
  for(const id of regions){
   const x=a.classicRegionDetails(id),y=a.classicRegionLayer(id);assert.equal(JSON.stringify(x),JSON.stringify(a.classicRegionDetails(id)));
-  for(const key of ['farArt','nearArt','roadArt']){assert.equal(x[key],y[key]);const xml=decodeURIComponent(x[key]);assert.ok(xml.includes('viewBox="'+(key==='roadArt'?'0 0 104 40':'0 0 360 130')+'"'));assert.ok(xml.includes('<path'));assert.ok(!/NaN|Infinity|undefined|<image|<script|href=|foreignObject/.test(xml))}
+  for(const key of ['skyArt','farArt','nearArt','roadArt']){assert.equal(x[key],y[key]);const xml=decodeURIComponent(x[key]);assert.ok(xml.includes('viewBox="'+(key==='roadArt'?'0 0 104 40':'0 0 360 130')+'"'));assert.ok(xml.includes('<path'));assert.ok(!/NaN|Infinity|undefined|<image|<script|href=|foreignObject/.test(xml));if(key==='skyArt')assert.ok(xml.includes('opacity='))}
  }
  assert.equal(JSON.stringify(a.classicRegionDetails('unknown')),JSON.stringify(a.classicRegionDetails('forest')));
  let count=0;
@@ -894,8 +894,8 @@ test('regional detail art is unique, deterministic and aligned with repeat tiles
 test('regional detail art is shared by home and battle and scroll freezes on pause',()=>{
  for(const n of [1,20,30,40,50,60,80,90]){
   const s=makeFresh();s.unlocked=n;s.selectedStage=n;const e=environment({'soul_rush_classic_v9':s}),a=e.api;a.dispatch('enter');
-  const region=a.classicHomePreview(a.state()).region;for(const k of ['farArt','nearArt','roadArt'])assert.equal(e.el('classicHomeView').style['--classic-region-'+k],region[k]);
-  a.dispatch('start');const b=a.battle(),arena=e.el('arena');for(const k of ['farArt','nearArt','roadArt'])assert.equal(arena.style['--classic-region-'+k],region[k]);
+  const region=a.classicHomePreview(a.state()).region;for(const k of ['skyArt','farArt','nearArt','roadArt'])assert.equal(e.el('classicHomeView').style['--classic-region-'+k],region[k]);
+  a.dispatch('start');const b=a.battle(),arena=e.el('arena');for(const k of ['skyArt','farArt','nearArt','roadArt'])assert.equal(arena.style['--classic-region-'+k],region[k]);
   e.advance(350);if(a.scene()!=='battle')continue;a.pauseBattle();if(!a.paused())continue;
   const before=JSON.stringify(b),snapshot=a.snapshot(),saved=JSON.stringify([...e.storage]),style=JSON.stringify(arena.style);
   e.advance(1000);assert.equal(JSON.stringify(arena.style),style);a.updateBattle();assert.equal(JSON.stringify(b),before);assert.equal(a.snapshot(),snapshot);assert.equal(JSON.stringify([...e.storage]),saved);

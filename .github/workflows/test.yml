@@ -27,19 +27,19 @@ jobs:
         if: always()
         with:
           if-no-files-found: ignore
-          name: soul-rush-classic-v087-ui-screenshots
+          name: soul-rush-classic-v088-ui-screenshots
           path: |
             ui-screenshots/
             classic-ui-screenshots/
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: classic-v087-real-play-demo
+          name: classic-v088-real-play-demo
           path: classic-demo-recording/
       - uses: actions/upload-artifact@v4
         if: success()
         with:
-          name: soul-rush-classic-v087-playable
+          name: soul-rush-classic-v088-playable
           path: |
             index.html
             legacy.html
