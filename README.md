@@ -6,6 +6,7 @@
 - [実演モード](https://awoipsy0213-svg.github.io/soul-rush/?demo=29) — 通常セーブに書き込みません
 - [CLASSIC仕様](classic/README.md) / [原作照合台帳](classic/FIDELITY.md) / [視覚監査](classic/VISUAL_AUDIT.md)
 - [公開・切り戻し手順](DEPLOYMENT.md)
+- [ChatGPT / Codex 開発連携](docs/CODEX_WORKFLOW.md) / [開発タスク](docs/CODEX_TASKS.md)
 
 本番入口はCLASSICを起動します。旧版はタイトルの「旧版30秒」から続けられます。同一オリジンの旧セーブは維持し、両版は別の保存キーを使用します。別ルールの進行・資産は自動合算/変換しません。設定のJSONバックアップも版別です。インストール済みPWAはオンラインで更新してください。原作の全素材・内部値の完全一致は未確認です。
 
