@@ -1097,12 +1097,14 @@ button{border-radius:4px;background:#404144;color:#f0eee4;border:1px solid #6e6e
 #app #battleScene .arena[data-fx="low"] .classic-enemy-fragments{display:none!important}
 @media(prefers-reduced-motion:reduce){#app #battleScene .enemy :is(.classic-enemy-eyes,.classic-enemy-face,.classic-enemy-hurt){transform:none!important}#app #battleScene .classic-enemy-fragments{display:none!important}}
 
+/* BEGIN regional-atmosphere.css */
 /* 0.8.8: static regional atmosphere, shared with home. No new nodes or timers. */
 #app #battleScene .arena[data-region]{background-image:var(--classic-region-skyArt),linear-gradient(var(--classic-region-sky) 0 18%,var(--classic-region-haze) 84%,var(--classic-region-road) 100%);background-size:100% 100%;background-repeat:no-repeat}
 #app #terminalScene .classic-home-scene[data-preview-kind]{background-image:var(--classic-region-skyArt),linear-gradient(var(--classic-region-sky) 0 36%,var(--classic-region-haze) 85%);background-size:100% 100%;background-repeat:no-repeat}
 #app #battleScene .arena[data-region][data-fx="low"]{background-image:linear-gradient(var(--classic-region-sky) 0 18%,var(--classic-region-haze) 84%,var(--classic-region-road) 100%)}
 #app[data-ui-fx="low"] #terminalScene .classic-home-scene[data-preview-kind]{background-image:linear-gradient(var(--classic-region-sky) 0 36%,var(--classic-region-haze) 85%)}
 #app[data-ui-fx="low"] #classicHomeView .classic-road{background-image:linear-gradient(var(--classic-region-road,#555c5c) 0 22%,#414345 22% 56%,#303234 56%);background-size:100% 100%;background-position:0 0}
+/* END regional-atmosphere.css */
 </style></head><body>
 
 <div id="app" class="app" data-scene="title">

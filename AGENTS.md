@@ -18,6 +18,7 @@
 - Node 22, Chrome/Chromium (set CHROME_BIN if needed), no npm install required. From repository root:
   - `node scripts/sync-balance.cjs --check`
   - `node scripts/check-classic.cjs`
+  - `node scripts/sync-classic-css.cjs --check`
   - `node --test tests/*.test.cjs`
   - `node tests/browser-smoke.cjs`
   - `node tests/classic-browser-smoke.cjs`
